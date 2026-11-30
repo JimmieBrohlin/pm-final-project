@@ -6,11 +6,38 @@
 
 ## Responses
 
-- **Role, who are you solving for?:** _(not filled in)_
-- **Goal, what is this user ultimately trying to achieve?:** _(not filled in)_
-- **Friction, the main barrier (moment of misery) stopping them:** _(not filled in)_
-- **External tools the user is forced to use:** _(not filled in)_
-- **The process, the 3–5 manual steps they take:** _(not filled in)_
-- **Core frustration, where the process feels most "broken":** _(not filled in)_
-- **The evidence, a quote or behavior from the research:** _(not filled in)_
-- **Journey map, a shareable link or the map file you committed:** _(not filled in)_
+**Draft for the course case:** RouteLogic, its users, interviews and bug reports are fictional. This is a synthesis of the supplied scenario, not real customer research, competitive testing, or product analytics. Source IDs refer to the fictional interview notes (UXR) and bug reports (BUG).
+
+- **Role, who are you solving for?:** Primary journey: a delivery driver completing assigned stops while coordinating with a dispatcher. The dispatcher is a connected secondary user who reassigns routes and monitors delivery status.
+- **Goal, what is this user ultimately trying to achieve?:** Complete the assigned deliveries accurately and on time, while keeping the dispatcher informed and providing proof of delivery when required. This is a high-level interpretation of the supplied driver and dispatcher notes.
+- **Friction, the main barrier (moment of misery) stopping them:** Time-sensitive core work is interrupted by hard-to-find or multi-screen actions, unreliable route access and updates, and uncertain photo-upload outcomes (UXR-01/02/03/06/07/09/11; BUG-2031/2044/2050/2055/2061/2072/2079).
+- **External tools the user is forced to use:** The fictional notes report texting the dispatcher (UXR-01), a WhatsApp group used as the “real system” (UXR-02), screenshots as an offline route backup (UXR-06), and paper manifests kept “just in case” by five of seven focus-group participants (UXR-12). These are separate examples, not evidence that every driver uses every workaround. Calling the office after a crash is another reported recovery path (UXR-03).
+- **The process, the 3–5 manual steps they take:** A cautious reconstruction from partial reports: (1) access or prepare the assigned stop list; (2) travel toward a stop and receive any route changes; (3) find and complete the delivery action; (4) submit proof of delivery; (5) rely on a dispatcher to see the updated status. The sources do not describe one complete, observed end-to-end journey; sequence and consistency should be checked.
+- **Core frustration, where the process feels most "broken":** At the point of action in the field, drivers need a dependable route and a quick way to complete a stop, but may face a missing route, stale instructions, multi-screen completion, or uncertain proof submission. Dispatchers may meanwhile see stale status. Reassignment propagation (BUG-2044, reported as 8–15 minutes) and dashboard status freshness (BUG-2072, reported as 20–60 minutes) are different flows and must not be conflated.
+- **The evidence, a quote or behavior from the research:** UXR-01 reports Diego tapping through three screens in the rain with a package in one hand, then texting the dispatcher instead. BUG-2055 describes the three-screen completion flow. UXR-06 reports Priti screenshotting her route because the stop list will not load offline; BUG-2050 reports offline stop-list caching failure. Evidence is fictional case material, not independently verified.
+- **Journey map, a shareable link or the map file you committed:** The high-level driver/dispatcher journey below is included in this file. The linked [stakeholder impact map](route-logic-stakeholder-impact.drawio) is a separate artifact and is not a journey map.
+
+## Workaround and competitive analysis
+
+| Reported situation | Workaround or alternative | What the case supports | What remains unknown |
+|---|---|---|---|
+| Marking a stop delivered is cumbersome in the field (UXR-01; BUG-2055). | Diego texts the dispatcher instead. | One driver reports using this workaround; the issue is also represented in a fictional bug report. | How often this happens, whether other drivers do the same, and effects on record accuracy. |
+| Drivers may not receive a reassignment promptly (UXR-02; BUG-2044). | A dispatcher reports using a WhatsApp group as the “real system.” | The fictional dispatcher reports 10–15 minutes; BUG-2044 gives 8–15 minutes and notes no push notification. | How broadly the group is used, how reliably messages reach drivers, and the causes of the propagation delay. |
+| Stop lists may be unavailable without connectivity (UXR-06; BUG-2050). | Priti screenshots her route each morning; some focus-group participants keep paper manifests (UXR-12). | These are reported backup behaviors in the fictional notes. | How often drivers lose access, whether screenshots or manifests are sufficient, and operational error rates. |
+| The app crashes mid-route and loses remaining stops (UXR-03; BUG-2031). | Elena calls the office to have the stops read to her. | One reported recovery example; BUG-2031 describes the Android/larger-route failure. | Incidence across devices/routes and whether the same recovery is available to other drivers. |
+| Proof-of-delivery upload is slow or fails without clear feedback (UXR-07; BUG-2061). | The note says drivers retake photos, sometimes multiple times. | The fictional report describes uncertainty and repeated attempts; BUG-2061 reports silent failures under weak signal. | Actual failure rate outside the fictional case, duplicate effects, and final proof completeness. |
+| Route suggestions miss closures or access constraints (UXR-05; BUG-2068). | Sam reports overriding the route daily. | One driver's stated behavior; the bug report says local overrides cannot be saved. | Frequency across routes and whether overrides are shared or persist. |
+
+**Competitive evidence is limited:** UXR-04 says an enterprise account is evaluating a leaner competitor, and UXR-10 describes renewal as at risk while valuing RouteLogic's administrative reporting. The competitor is unnamed; the case provides no verified feature set, pricing, performance comparison, or outcome. Do not infer that it is faster, better, or has won the customer. A useful comparison should first validate which jobs the alternative supports and how users assess it against RouteLogic's reporting and operational workflows.
+
+## High-level journey map — fictional case synthesis
+
+| Stage | Driver / dispatcher goal | Reported friction and evidence | Reported workaround or impact | Confidence / open question |
+|---|---|---|---|---|
+| Prepare route | Driver accesses the assigned stop list before starting work. | Offline stop list may be blank (UXR-06; BUG-2050); a crash on a larger Android route may lose remaining stops (UXR-03; BUG-2031). | Screenshot before departure (UXR-06); call the office to read remaining stops after a crash (UXR-03); some drivers keep paper manifests (UXR-12). | Case-reported, but not prevalence data. Confirm how often routes are unavailable and which route details a backup must preserve. |
+| Travel and coordinate changes | Driver follows current instructions; dispatcher sends route changes and monitors progress. | Reassignments may arrive after 8–15 minutes (BUG-2044); dashboard status may lag 20–60 minutes (BUG-2072; UXR-09). These are separate synchronization paths. | Dispatcher reports WhatsApp as a “real system” (UXR-02). | Reported delays need real instrumentation and root-cause analysis; establish how often stale instructions change decisions. |
+| Arrive and complete stop | Driver quickly records a successful delivery in field conditions. | “Mark delivered” takes three screens (UXR-01; BUG-2055); frequent actions are buried (UXR-11; BUG-2079). | Diego texts the dispatcher instead (UXR-01). | Reported example plus fictional bug; measure task time, completion errors and usage across representative drivers. |
+| Capture proof | Driver submits a delivery photo and knows it was received. | Uploads may fail silently on weak signal (UXR-07; BUG-2061). | Drivers may retake photos (UXR-07). | The reported ~35% failure is a fictional bug-report figure, not a validated baseline. Confirm upload success, retries and proof integrity. |
+| Close the loop | Dispatcher trusts the status board and operations retains useful records. | A completed stop may still display “in progress” (UXR-09; BUG-2072); management values reporting but describes adoption and renewal risk (UXR-10). | WhatsApp coordination is reported in UXR-02. | Validate status freshness, reporting needs, actual adoption, and renewal context; the competitor trial is not a confirmed loss. |
+
+This map combines separate fictional reports into a plausible journey; no participant was documented completing every stage in sequence. Validate the order, frequency, role handoffs, and severity with real users and product data if those become available.
