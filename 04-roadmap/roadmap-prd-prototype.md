@@ -14,7 +14,7 @@ _Future direction, key milestones, and phased execution over time._
 
 | Illustrative timing | Focus and proposed scope | Evidence to collect |
 |---|---|---|
-| Weeks 1–2 | Establish baselines; reproduce route loss on long Android routes (BUG-2031) and delayed reassignment (BUG-2044); investigate fixes and visibility of changes. | Crash-free route completion; reassignment propagation time; instances of action on stale routes. |
+| Weeks 1–2 | Establish baselines; reproduce route loss on long Android routes (BUG-2031) and delayed reassignment (BUG-2044); investigate fixes and driver visibility of changes. | Crash-free route completion; server-to-device reassignment propagation time; instances of action on stale routes. |
 | Weeks 3–6 | Investigate offline stop lists (BUG-2050), photo-upload reliability (BUG-2061), and dispatcher status freshness (BUG-2072). | Offline route availability; confirmed photo-upload success; dashboard status delay. |
 | Weeks 5–9 | Test ways to simplify Mark Delivered and make frequent actions easier to find (BUG-2055, BUG-2079). | Task completion time and steps; completion success; driver-reported ease. |
 | Weeks 8–12 | Investigate route closures and access constraints (BUG-2068); consider a pilot while preserving enterprise reporting. | Override reasons; pilot adoption and feedback; customer confidence and reporting continuity. |
@@ -31,6 +31,8 @@ These are proposed priorities to test, not an existing product backlog or approv
 | P2 | Dispatcher status freshness and route quality | BUG-2068, BUG-2072; UXR-05, UXR-09 | Impact of each separate flow, root causes, override frequency and constraints. |
 
 Keep GPS drift and onboarding/help gaps (BUG-2085, BUG-2090) visible for later prioritization; their stated Low severity is fictional and should not substitute for impact assessment.
+
+**Module 4 scope candidate:** The PRD in `prd-and-prototype.md` explores driver visibility and acknowledgement after a new route version reaches the app. It is a bounded experience slice within the route-continuity theme; it does not claim to fix backend propagation delays or route loss.
 
 ### Assumptions and open questions
 
