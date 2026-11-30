@@ -1,0 +1,533 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f7fb">
+  <title>Route change alert — RouteLogic prototype</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #172b4d;
+      --muted: #64748b;
+      --line: #e2e8f0;
+      --paper: #fff;
+      --canvas: #f5f7fb;
+      --blue: #1769e0;
+      --blue-dark: #1257bd;
+      --blue-soft: #eaf2ff;
+      --green: #157347;
+      --green-soft: #eaf7ef;
+      --amber: #9a5b00;
+      --amber-soft: #fff5df;
+      --red: #b42318;
+      --red-soft: #fff0ee;
+      --shadow: 0 16px 48px rgba(23, 43, 77, .08);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      color: var(--ink);
+      background:
+        radial-gradient(ellipse at 12% 0%, rgba(23, 105, 224, .08), transparent 34rem),
+        var(--canvas);
+      min-height: 100vh;
+    }
+
+    button { font: inherit; }
+
+    button:focus-visible {
+      outline: 3px solid #73a7ff;
+      outline-offset: 3px;
+    }
+
+    .page { width: min(1120px, calc(100% - 36px)); margin: 0 auto; padding: 28px 0 48px; }
+
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 32px;
+    }
+
+    .brand { display: flex; align-items: center; gap: 11px; font-size: 15px; font-weight: 750; letter-spacing: -.02em; }
+    .brand-mark {
+      display: grid;
+      place-items: center;
+      width: 36px;
+      height: 36px;
+      border-radius: 12px;
+      color: #fff;
+      background: linear-gradient(145deg, #287cf0, #1555bd);
+      box-shadow: 0 5px 12px rgba(23, 105, 224, .22);
+    }
+    .brand-mark svg { width: 20px; height: 20px; }
+    .demo-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 7px 11px;
+      border: 1px solid #f1d59c;
+      border-radius: 999px;
+      color: #79500a;
+      background: #fff8e8;
+      font-size: 11px;
+      font-weight: 750;
+      letter-spacing: .06em;
+      text-transform: uppercase;
+    }
+    .demo-badge::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: #d59216; }
+
+    .intro { max-width: 720px; margin: 0 auto 28px; text-align: center; }
+    .eyebrow { color: var(--blue); font-size: 12px; font-weight: 750; letter-spacing: .12em; text-transform: uppercase; }
+    h1 { margin: 9px 0 10px; font-size: clamp(30px, 5vw, 44px); line-height: 1.08; letter-spacing: -.045em; }
+    .intro p { margin: 0; color: var(--muted); font-size: 15px; line-height: 1.65; }
+
+    .workspace {
+      display: grid;
+      grid-template-columns: minmax(0, 1.08fr) minmax(320px, .92fr);
+      gap: 20px;
+      align-items: start;
+    }
+
+    .panel {
+      border: 1px solid rgba(215, 224, 236, .9);
+      border-radius: 20px;
+      background: var(--paper);
+      box-shadow: var(--shadow);
+    }
+    .route-panel { padding: 24px; }
+    .panel-header { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
+    .panel-kicker { color: var(--muted); font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+    h2 { margin: 5px 0 0; font-size: 22px; letter-spacing: -.03em; }
+    .route-tag { padding: 7px 10px; border-radius: 9px; color: #42526e; background: #f1f4f8; font-size: 12px; font-weight: 700; white-space: nowrap; }
+
+    .route-summary { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 22px 0; }
+    .summary-cell { padding: 13px 14px; border: 1px solid #edf0f5; border-radius: 12px; background: #fbfcfe; }
+    .summary-label { display: block; color: var(--muted); font-size: 11px; font-weight: 650; }
+    .summary-value { display: block; margin-top: 5px; font-size: 13px; font-weight: 750; }
+
+    .route-list { margin: 0; padding: 0; list-style: none; }
+    .stop {
+      position: relative;
+      display: grid;
+      grid-template-columns: 28px minmax(0, 1fr) auto;
+      gap: 12px;
+      align-items: center;
+      min-height: 68px;
+      border-top: 1px solid #edf0f5;
+    }
+    .stop:first-child { border-top: 0; }
+    .stop-number {
+      display: grid;
+      place-items: center;
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      color: #52627b;
+      background: #f0f3f8;
+      font-size: 11px;
+      font-weight: 750;
+    }
+    .stop-name { font-size: 13px; font-weight: 720; }
+    .stop-detail { display: block; margin-top: 3px; color: var(--muted); font-size: 11px; }
+    .stop-state { color: #66758b; font-size: 11px; font-weight: 650; white-space: nowrap; }
+    .stop.new .stop-number { color: var(--blue); background: var(--blue-soft); }
+    .stop.new .stop-name::after {
+      content: "NEW";
+      display: inline-block;
+      margin-left: 7px;
+      padding: 3px 5px;
+      border-radius: 5px;
+      color: var(--blue);
+      background: var(--blue-soft);
+      font-size: 9px;
+      letter-spacing: .04em;
+      vertical-align: 1px;
+    }
+
+    .change-panel { padding: 24px; }
+    .state-banner {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 15px;
+      border: 1px solid #cfe0ff;
+      border-radius: 14px;
+      color: #164b98;
+      background: #f1f6ff;
+    }
+    .state-banner[data-tone="success"] { border-color: #c3e6cf; color: #17623c; background: var(--green-soft); }
+    .state-banner[data-tone="warning"] { border-color: #f1d59c; color: #80500a; background: var(--amber-soft); }
+    .state-banner[data-tone="danger"] { border-color: #f3c5bf; color: #8f261e; background: var(--red-soft); }
+    .state-icon { flex: 0 0 22px; font-size: 18px; line-height: 1.1; }
+    .state-title { margin: 0; font-size: 14px; font-weight: 780; }
+    .state-copy { margin: 5px 0 0; color: inherit; font-size: 12px; line-height: 1.5; opacity: .9; }
+
+    .version-row { display: flex; justify-content: space-between; gap: 12px; margin: 20px 0 0; padding: 14px 0; border-bottom: 1px solid #edf0f5; font-size: 12px; }
+    .version-row span:first-child { color: var(--muted); }
+    .version-value { font-weight: 730; text-align: right; }
+    .change-list { padding: 16px 0 4px; }
+    .change-heading { margin: 0 0 10px; font-size: 12px; font-weight: 780; }
+    .change-item { display: flex; gap: 9px; margin: 9px 0; color: #40516b; font-size: 12px; line-height: 1.45; }
+    .change-item::before { content: "+"; color: var(--blue); font-weight: 850; }
+    .change-item.removed::before { content: "−"; color: var(--red); }
+
+    .actions { display: flex; flex-wrap: wrap; gap: 9px; margin-top: 18px; }
+    .button {
+      min-height: 42px;
+      padding: 10px 14px;
+      border: 1px solid transparent;
+      border-radius: 10px;
+      cursor: pointer;
+      font-size: 12px;
+      font-weight: 750;
+      transition: transform .12s ease, background .12s ease, border-color .12s ease;
+    }
+    .button:hover { transform: translateY(-1px); }
+    .button:active { transform: translateY(0); }
+    .button-primary { color: #fff; background: var(--blue); box-shadow: 0 5px 12px rgba(23, 105, 224, .2); }
+    .button-primary:hover { background: var(--blue-dark); }
+    .button-secondary { border-color: #d8e0eb; color: #34445e; background: #fff; }
+    .button-secondary:hover { background: #f7f9fc; }
+    .button:disabled { cursor: not-allowed; opacity: .48; transform: none; box-shadow: none; }
+
+    .ack-note { margin: 13px 0 0; color: var(--muted); font-size: 11px; line-height: 1.5; }
+    .activity { margin-top: 18px; padding: 12px 13px; border-radius: 11px; background: #f7f9fc; }
+    .activity-label { color: var(--muted); font-size: 10px; font-weight: 750; letter-spacing: .08em; text-transform: uppercase; }
+    .activity-text { margin: 5px 0 0; color: #42526e; font-size: 11px; line-height: 1.45; }
+
+    .simulator { margin-top: 20px; padding: 20px 22px; }
+    .simulator-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+    .simulator h2 { font-size: 16px; }
+    .simulator-head p { margin: 0; color: var(--muted); font-size: 11px; }
+    .scenario-buttons { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+    .scenario-button {
+      padding: 8px 11px;
+      border: 1px solid #dce3ed;
+      border-radius: 9px;
+      color: #41516a;
+      background: #fff;
+      cursor: pointer;
+      font-size: 11px;
+      font-weight: 700;
+    }
+    .scenario-button:hover { border-color: #9dbcf0; color: #164b98; background: #f5f8ff; }
+    .disclaimer { margin: 18px auto 0; max-width: 780px; color: #6b778c; font-size: 11px; line-height: 1.6; text-align: center; }
+
+    @media (max-width: 760px) {
+      .page { width: min(560px, calc(100% - 24px)); padding-top: 18px; }
+      .topbar { margin-bottom: 24px; }
+      .workspace { grid-template-columns: 1fr; }
+      .route-panel, .change-panel { padding: 19px; }
+      .route-summary { gap: 7px; }
+      .summary-cell { padding: 11px 9px; }
+      .summary-value { font-size: 12px; }
+      .simulator { padding: 17px; }
+      .simulator-head { align-items: flex-start; flex-direction: column; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none">
+            <path d="M5 18.5h2.3a3 3 0 0 0 3-3v-7a3 3 0 0 1 3-3H19" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+            <circle cx="5" cy="18.5" r="2" fill="currentColor"/>
+            <circle cx="19" cy="5.5" r="2" fill="currentColor"/>
+            <path d="m15.8 3.8 3.4 1.7-1.7 3.4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </span>
+        <span>RouteLogic <span style="font-weight:500;color:#70809a">Velocity</span></span>
+      </div>
+      <span class="demo-badge">Fictional prototype</span>
+    </header>
+
+    <section class="intro" aria-labelledby="page-title">
+      <div class="eyebrow">Route-change experience · concept demo</div>
+      <h1 id="page-title">Know when your route changes.</h1>
+      <p>A small, simulated interaction for reviewing and acknowledging an update after it reaches the driver app. No live dispatch connection.</p>
+    </section>
+
+    <section class="workspace" aria-label="Route update prototype">
+      <article class="panel route-panel">
+        <div class="panel-header">
+          <div>
+            <div class="panel-kicker">Driver view · fictional data</div>
+            <h2>Today’s route</h2>
+          </div>
+          <span class="route-tag" id="route-version">Route v18</span>
+        </div>
+
+        <div class="route-summary" aria-label="Route summary">
+          <div class="summary-cell"><span class="summary-label">Route</span><span class="summary-value">North loop</span></div>
+          <div class="summary-cell"><span class="summary-label">Stops left</span><span class="summary-value" id="stop-count">6 stops</span></div>
+          <div class="summary-cell"><span class="summary-label">Route state</span><span class="summary-value" id="route-state">Current</span></div>
+        </div>
+
+        <ol class="route-list" id="route-list" aria-label="Illustrative route stops">
+          <li class="stop">
+            <span class="stop-number">1</span>
+            <span><span class="stop-name">Harbor Supply</span><span class="stop-detail">Dock entrance · North loop</span></span>
+            <span class="stop-state">Next stop</span>
+          </li>
+          <li class="stop">
+            <span class="stop-number">2</span>
+            <span><span class="stop-name">Cedar Market</span><span class="stop-detail">Receiving bay · North loop</span></span>
+            <span class="stop-state">Upcoming</span>
+          </li>
+          <li class="stop">
+            <span class="stop-number">3</span>
+            <span><span class="stop-name">Westside Depot</span><span class="stop-detail">Service entrance · North loop</span></span>
+            <span class="stop-state">Upcoming</span>
+          </li>
+          <li class="stop">
+            <span class="stop-number">4</span>
+            <span><span class="stop-name">Pine Street Goods</span><span class="stop-detail">Main entrance · North loop</span></span>
+            <span class="stop-state">Upcoming</span>
+          </li>
+          <li class="stop">
+            <span class="stop-number">5</span>
+            <span><span class="stop-name">Market Square</span><span class="stop-detail">Loading area · North loop</span></span>
+            <span class="stop-state">Upcoming</span>
+          </li>
+          <li class="stop">
+            <span class="stop-number">6</span>
+            <span><span class="stop-name">Riverside Stores</span><span class="stop-detail">Rear access · North loop</span></span>
+            <span class="stop-state">Upcoming</span>
+          </li>
+        </ol>
+      </article>
+
+      <article class="panel change-panel" aria-labelledby="update-heading">
+        <div class="panel-header" style="margin-bottom:17px">
+          <div>
+            <div class="panel-kicker">Route update</div>
+            <h2 id="update-heading">Review before continuing</h2>
+          </div>
+        </div>
+
+        <div class="state-banner" id="state-banner" data-tone="info" role="status" aria-live="polite">
+          <span class="state-icon" id="state-icon" aria-hidden="true">↻</span>
+          <div>
+            <p class="state-title" id="state-title">New route update available</p>
+            <p class="state-copy" id="state-copy">Version 19 has reached this device. Review the change before your next route action.</p>
+          </div>
+        </div>
+
+        <div class="version-row"><span>Current on device</span><span class="version-value" id="current-version">v18</span></div>
+        <div class="version-row"><span>New assignment</span><span class="version-value" id="new-version">v19 · received</span></div>
+
+        <div class="change-list" id="change-list">
+          <p class="change-heading">What changed in this fictional update</p>
+          <div class="change-item">Westside Depot moved ahead of Cedar Market</div>
+          <div class="change-item">One stop added: Hilltop Hardware</div>
+          <div class="change-item removed">One stop removed: Old Mill Supply</div>
+        </div>
+
+        <div class="actions">
+          <button class="button button-primary" id="review-button" type="button">Review update</button>
+          <button class="button button-primary" id="ack-button" type="button" hidden>Acknowledge v19</button>
+          <button class="button button-secondary" id="back-button" type="button" hidden>Back to route</button>
+        </div>
+        <p class="ack-note" id="ack-note">Acknowledgement records which version you reviewed in this demo. It does not confirm server sync.</p>
+
+        <div class="activity">
+          <div class="activity-label">Demo activity</div>
+          <p class="activity-text" id="activity-text">A simulated update has arrived on the device. No route or driver data is being sent or saved.</p>
+        </div>
+      </article>
+    </section>
+
+    <section class="panel simulator" aria-labelledby="sim-heading">
+      <div class="simulator-head">
+        <h2 id="sim-heading">Try another state</h2>
+        <p>These controls only change the local demonstration.</p>
+      </div>
+      <div class="scenario-buttons" role="group" aria-label="Simulated update scenarios">
+        <button class="scenario-button" type="button" data-scenario="received">Update received</button>
+        <button class="scenario-button" type="button" data-scenario="delayed">Still waiting</button>
+        <button class="scenario-button" type="button" data-scenario="offline">Offline</button>
+        <button class="scenario-button" type="button" data-scenario="superseded">Newer version arrived</button>
+        <button class="scenario-button" type="button" data-scenario="duplicate">Duplicate update</button>
+      </div>
+    </section>
+
+    <p class="disclaimer">
+      Fictional course concept · Every route, stop, version and event shown here is illustrative. This standalone prototype uses no backend, external services, personal information or real customer data. It does not validate the proposed workflow, guarantee route synchronization, or represent a production-ready safety decision.
+    </p>
+  </main>
+
+  <script>
+    (() => {
+      "use strict";
+
+      const stateBanner = document.getElementById("state-banner");
+      const stateIcon = document.getElementById("state-icon");
+      const stateTitle = document.getElementById("state-title");
+      const stateCopy = document.getElementById("state-copy");
+      const currentVersion = document.getElementById("current-version");
+      const newVersion = document.getElementById("new-version");
+      const routeVersion = document.getElementById("route-version");
+      const routeState = document.getElementById("route-state");
+      const routeList = document.getElementById("route-list");
+      const reviewButton = document.getElementById("review-button");
+      const acknowledgeButton = document.getElementById("ack-button");
+      const backButton = document.getElementById("back-button");
+      const changeList = document.getElementById("change-list");
+      const ackNote = document.getElementById("ack-note");
+      const activityText = document.getElementById("activity-text");
+
+      const initialStops = [
+        ["Harbor Supply", "Dock entrance · North loop"],
+        ["Cedar Market", "Receiving bay · North loop"],
+        ["Westside Depot", "Service entrance · North loop"],
+        ["Pine Street Goods", "Main entrance · North loop"],
+        ["Market Square", "Loading area · North loop"],
+        ["Riverside Stores", "Rear access · North loop"]
+      ];
+
+      let state = "received";
+      let latestVersion = 19;
+
+      const stateCopyByName = {
+        received: {
+          tone: "info", icon: "↻", title: "New route update available",
+          copy: "Version 19 has reached this device. Review the change before your next route action.",
+          version: "v19 · received", route: "Update available", current: "v18",
+          activity: "A simulated update has arrived on the device. No route or driver data is being sent or saved."
+        },
+        delayed: {
+          tone: "warning", icon: "…", title: "Update not received yet",
+          copy: "A route change is expected, but no new version is available on this device. Keep the current version clearly identified.",
+          version: "Pending · not received", route: "Waiting for update", current: "v18",
+          activity: "Simulated pending state. This demo cannot deliver or retry a real dispatch update."
+        },
+        offline: {
+          tone: "danger", icon: "×", title: "Offline · update status unknown",
+          copy: "This device cannot confirm whether a newer route is available. Do not treat v18 as confirmed current.",
+          version: "Unknown · offline", route: "Not confirmed", current: "v18",
+          activity: "Simulated offline state. No network request is made; reconnect behavior is not implemented."
+        },
+        superseded: {
+          tone: "warning", icon: "!", title: "A newer route version is available",
+          copy: "Version 20 replaced the earlier update. Review the latest version before acknowledging it.",
+          version: "v20 · received", route: "Review latest", current: "v18",
+          activity: "Simulated out-of-order state. The earlier update is superseded; review the latest version."
+        },
+        duplicate: {
+          tone: "info", icon: "↻", title: "Duplicate update ignored",
+          copy: "This is the same route version already received. Review it once; repeated delivery does not create another version.",
+          version: "v19 · duplicate", route: "Update available", current: "v18",
+          activity: "Simulated duplicate event. This UI demo does not implement a real idempotency service."
+        },
+        reviewed: {
+          tone: "info", icon: "✓", title: "Review the route changes",
+          copy: "Check version {{version}} and the changes below. Acknowledging means you reviewed this version in the demo only.",
+          version: "v{{version}} · review", route: "Review in progress", current: "v18",
+          activity: "The review step is open. No route action or dispatch acknowledgement is transmitted."
+        },
+        acknowledged: {
+          tone: "success", icon: "✓", title: "Version {{version}} acknowledged",
+          copy: "This demo records that you reviewed v{{version}}. It does not confirm that dispatch received the acknowledgement or that the route is synchronized.",
+          version: "v{{version}} · acknowledged", route: "Acknowledged", current: "v{{version}}",
+          activity: "Acknowledged v{{version}} locally in the page. Refreshing resets the demo; nothing is stored."
+        }
+      };
+
+      function renderRoute(version, updated) {
+        routeVersion.textContent = `Route v${version}`;
+        routeList.replaceChildren();
+        const stops = updated
+          ? [initialStops[0], ["Westside Depot", "Service entrance · North loop"], ["Cedar Market", "Receiving bay · North loop"], initialStops[3], initialStops[4], ["Hilltop Hardware", "New stop · North loop"]]
+          : initialStops;
+        stops.forEach(([name, detail], index) => {
+          const item = document.createElement("li");
+          item.className = `stop${updated && index === 5 ? " new" : ""}`;
+          const number = document.createElement("span");
+          number.className = "stop-number";
+          number.textContent = String(index + 1);
+          const description = document.createElement("span");
+          const stopName = document.createElement("span");
+          stopName.className = "stop-name";
+          stopName.textContent = name;
+          const stopDetail = document.createElement("span");
+          stopDetail.className = "stop-detail";
+          stopDetail.textContent = detail;
+          description.append(stopName, stopDetail);
+          const status = document.createElement("span");
+          status.className = "stop-state";
+          status.textContent = index === 0 ? "Next stop" : "Upcoming";
+          item.append(number, description, status);
+          routeList.append(item);
+        });
+        document.getElementById("stop-count").textContent = `${stops.length} stops`;
+      }
+
+      function setState(next) {
+        state = next;
+        const view = stateCopyByName[next];
+        const formatVersion = (text) => text.replaceAll("{{version}}", String(latestVersion));
+        stateBanner.dataset.tone = view.tone;
+        stateIcon.textContent = view.icon;
+        stateTitle.textContent = formatVersion(view.title);
+        stateCopy.textContent = formatVersion(view.copy);
+        newVersion.textContent = formatVersion(view.version);
+        routeState.textContent = view.route;
+        currentVersion.textContent = formatVersion(view.current);
+        activityText.textContent = formatVersion(view.activity);
+
+        const canReview = next === "received" || next === "duplicate" || next === "superseded";
+        const canAcknowledge = next === "reviewed";
+        reviewButton.hidden = !canReview;
+        reviewButton.disabled = !canReview;
+        reviewButton.textContent = next === "superseded" ? "Review latest update" : "Review update";
+        acknowledgeButton.hidden = !canAcknowledge;
+        acknowledgeButton.disabled = !canAcknowledge;
+        acknowledgeButton.textContent = `Acknowledge v${latestVersion}`;
+        backButton.hidden = next !== "acknowledged";
+        changeList.hidden = !["received", "duplicate", "reviewed", "acknowledged"].includes(next);
+        ackNote.textContent = next === "acknowledged"
+          ? "Local demo state only. Dispatch receipt and route synchronization are not confirmed."
+          : "Acknowledgement records which version you reviewed in this demo. It does not confirm server sync.";
+
+        const onNewVersion = next === "acknowledged" || next === "superseded";
+        renderRoute(onNewVersion ? latestVersion : 18, onNewVersion);
+      }
+
+      reviewButton.addEventListener("click", () => {
+        if (state === "received" || state === "duplicate" || state === "superseded") setState("reviewed");
+      });
+
+      acknowledgeButton.addEventListener("click", () => {
+        if (state === "reviewed") setState("acknowledged");
+      });
+
+      backButton.addEventListener("click", () => {
+        latestVersion = 19;
+        setState("received");
+      });
+
+      document.querySelectorAll("[data-scenario]").forEach((button) => {
+        button.addEventListener("click", () => {
+          const scenario = button.dataset.scenario;
+          latestVersion = scenario === "superseded" ? 20 : 19;
+          setState(scenario);
+        });
+      });
+
+      setState(state);
+    })();
+  </script>
+</body>
+</html>
