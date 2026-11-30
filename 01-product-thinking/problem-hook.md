@@ -6,33 +6,33 @@
 
 ## 1. Chosen scenario
 
-**Path:** _StreamLine Spotlight (B2C) · RouteLogic Velocity (B2B) · my own initiative_
+**Path:** RouteLogic Velocity (B2B)
 
-_One line on why you picked it._
+I chose it because it focuses on simplifying operational workflows for frontline users while retaining capabilities needed by enterprise customers.
 
 ## 2. The strategic crisis
 
 _The big-picture business risk. If the company does nothing for 12 months, what happens to its market position?_
 
-> If we do nothing for 12 months, the company will…
+> If RouteLogic does nothing for 12 months, it risks losing its largest enterprise customer to a simpler competitor. Declining usage among fleet coordinators could also weaken its position as a trusted operational platform. The customer is trialing, not confirmed lost.
 
 ## 3. The moment of misery
 
 _The specific point where the product fails the user, forcing a manual workaround (Google, spreadsheets, group texts, a competitor)._
 
-> The user is currently forced to…
+> A fleet coordinator needs to make a time-sensitive decision, but the platform's complexity slows them down. They may resort to spreadsheets, messages, or a competing tool to coordinate the fleet. These workarounds are assumptions to investigate, not confirmed facts.
 
 ## 4. Problem hook
 
 _One urgent sentence fusing the business risk and the user pain, your pitch for why this is the most important thing to work on right now._
 
-> We must solve [business risk] by addressing [user pain]…
+> RouteLogic risks losing its largest customer to a simpler competitor because fleet coordinators are slowed down by a complex platform when they need to act quickly.
 
 ## 5. Value proposition
 
 _Who it's for, the new value, and why it's urgent to launch now._
 
-> For **[who]**, we will **[value]** because **[urgent why]**.
+> For fleet coordinators, RouteLogic Velocity aims to make time-sensitive coordination faster and simpler by focusing the everyday experience on essential tasks, while keeping advanced enterprise capabilities available when needed. Acting now matters because usage is declining and the largest customer is already trialing a competitor.
 
 ## 6. Cold-read self-review
 
@@ -40,9 +40,9 @@ _Read your hook back as a skeptical stakeholder. If you don't feel the urgency, 
 
 | Question | Your answer |
 |---|---|
-| Is the business risk high-stakes enough to justify a new initiative? | _____ |
-| Is the moment of misery systemic, or just an edge case? | _____ |
-| Does the value proposition actually remove the obstacle? | _____ |
+| Is the business risk high-stakes enough to justify a new initiative? | The business risk is potentially significant, as the largest customer is trialing a competitor; financial impact needs confirmation. |
+| Is the moment of misery systemic, or just an edge case? | Declining usage suggests a broader user problem, but research must establish recurring barriers and affected users. |
+| Does the value proposition actually remove the obstacle? | The value proposition targets complexity, but validate which tasks matter and what makes them slow. |
 
 ## 7. Finalized hypothesis _(complete in Module 3)_
 
