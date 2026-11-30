@@ -4,6 +4,8 @@
 > Do the lab in the **Module 1 · Exercise 2 Guide** (linked from the Module 1 deck), then click **⬇ Download .md** — it saves as this exact file. Commit it here.
 > It becomes the **Problem, Value & Hypothesis** slide of your Module 6 final deck. (Your Module 1 · Exercise 1 discovery map lands in `strategic-map.md`.)
 
+**Case note:** RouteLogic is a fictional course scenario. The statements below describe the scenario or hypotheses, not verified real-world customer evidence.
+
 ## 1. Chosen scenario
 
 **Path:** RouteLogic Velocity (B2B)
