@@ -501,8 +501,8 @@
           ? "Local demo state only. Dispatch receipt and route synchronization are not confirmed."
           : "Acknowledgement records which version you reviewed in this demo. It does not confirm server sync.";
 
-        const onNewVersion = next === "acknowledged" || next === "superseded";
-        renderRoute(onNewVersion ? latestVersion : 18, onNewVersion);
+        const acknowledgedCurrentVersion = next === "acknowledged";
+        renderRoute(acknowledgedCurrentVersion ? latestVersion : 18, acknowledgedCurrentVersion);
       }
 
       reviewButton.addEventListener("click", () => {

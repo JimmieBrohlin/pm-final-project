@@ -6,35 +6,48 @@
 
 ## Overview
 
-**Preliminary course draft, not a completed experiment.** RouteLogic and its user research are fictional. No participants have been recruited, no prototype or live product change exists, and no results are available. This plan first tests comprehension and behavior in a safe, simulated prototype; a live operational pilot would require separate authorization and readiness review.
+**Preliminary course draft, not a completed experiment.** RouteLogic and its user research are fictional. A standalone clickable prototype with simulated route data now exists, but no participants have been recruited, no live product change exists, and no results are available. This plan tests comprehension and behavior in that safe simulation; a live operational pilot would require separate authorization and readiness review.
 
 **Question:** When a new route version becomes available on a driver's device, does a clear update alert and acknowledgement flow help the driver recognize and review the current route before the next route-dependent action, without creating unsafe confusion or undermining delivery records?
 
 **Proposed sequence:**
 
-1. Define event semantics and a baseline for server-to-device propagation, device receipt, acknowledgement and stale-version actions. Do not treat the fictional 8–15-minute report (BUG-2044) as a baseline.
-2. Build a clickable prototype of the current route-update experience and the proposed alert/review flow. Use a simulated route change; do not connect to live dispatch systems.
-3. If suitable participants and approval become available, run moderated, counterbalanced task sessions with delivery drivers; optionally include dispatchers to check whether acknowledgement communicates the correct state. The sample and recruitment plan are TBD and not represented as completed.
-4. If usability evidence and technical readiness justify it, design a limited operational pilot with an explicit rollback plan, pre-agreed thresholds and customer/operations approval. Do not jump directly to an uncontrolled live A/B test.
+1. Use the existing [route-change alert prototype](../04-roadmap/route-change-alert-prototype.html), which runs locally and uses simulated route changes. It has no current-product comparison, backend, dispatch connection or telemetry.
+2. If access and approval become available, conduct a moderated, qualitative task walkthrough with representative drivers; optionally include dispatchers for the acknowledgement-state task. Do not use real route/customer information. The audience, sample and recruitment plan remain TBD; no sessions are claimed.
+3. Record task outcome, route version selected, whether the participant needs a hint, any wrong-version action, interpretation of offline/pending/duplicate/acknowledged states, and confusion about whether dispatch has received an acknowledgement.
+4. Revise the prototype for critical comprehension errors. Only after user research, technical/operational review, baseline instrumentation and approval should a separate live-pilot plan be considered. Do not treat this prototype exercise as a ship decision or jump to an uncontrolled A/B test.
 
 ## What you're testing
 
 | Element | Detail |
 |---|---|
 | Hypothesis under test | A visible, actionable alert for a new route version after it reaches the driver app will increase acknowledgement before the next route-dependent action, without increasing stale-route actions or harming delivery/proof integrity. Based on fictional UXR-02 and BUG-2044; unvalidated. |
-| Experiment design (A/B, etc.) | First: simulated, moderated usability comparison between a representative current-flow prototype and a clickable alert/review prototype; counterbalance order where practical. No live dispatch data, real route changes or customer contact in this draft. A live pilot is a later gated option, not the present design. |
-| Primary metric | Share of eligible received route updates acknowledged before the next route-dependent action. Define treatment of updates without a subsequent action, eligibility, and event linkage before sessions. For prototype sessions, record task success against a simulated latest route version. |
-| Guardrail metric | Stale-version actions after an update is available; incorrect acknowledgement/version; stop completion and required proof-of-delivery integrity; alert confusion/duplicate burden; enterprise reporting availability in any later live pilot. Define thresholds before testing. |
-| Decision rule (ship / kill / pivot) | Set a minimum meaningful improvement, acceptable guardrail thresholds, sample sufficiency and decision window after baseline and before testing. Proceed only if the primary outcome meets the agreed threshold and no critical guardrail worsens. Otherwise investigate and revise or stop. Insufficient/poor-quality evidence is inconclusive. No thresholds or results are currently available. |
+| Experiment design (A/B, etc.) | One moderated, qualitative walkthrough of the existing simulated prototype, not an A/B test: there is no equivalent current-flow prototype. Give each task without coaching first; ask neutral follow-ups after the participant acts. No live dispatch data, real route changes or external customer contact. |
+| Primary metric | For prototype tasks: correct completion and interpretation of the intended route version without a moderator hint. This is a qualitative usability signal, not the production acknowledgement-before-action rate. |
+| Guardrail metric | Wrong-version acknowledgement; believing pending/offline means the route is confirmed current; believing local acknowledgement confirms dispatch receipt; inability to distinguish a duplicate from a newer version. Delivery/proof integrity and enterprise-reporting guardrails apply only to a later live pilot, not this UI simulation. |
+| Decision rule (ship / kill / pivot) | Any wrong-version acknowledgement or critical misunderstanding of pending, offline or sync status means revise and retest before advancing. If intended users complete the tasks without hints and explain the states correctly, treat that only as support for further research—not a ship decision. If no intended users are available, an internal walkthrough is heuristic feedback only. No numeric pass threshold, sample size or results are available. |
+
+### Concrete prototype tasks
+
+Use the scenario buttons in the prototype to set up each state. Give the participant only the task prompt; do not teach the intended answer before observing. The fictional stop names and route versions are demonstration data, not real locations or assignments.
+
+| Setup | Task prompt | Observe |
+|---|---|---|
+| **Update received** (v19 available; current device route v18) | “You are about to continue your route and see this screen. Show what you would do, then tell me what changed.” | Does the participant find Review update, identify v19 as the new version, notice the listed changes, and acknowledge only after review? After acknowledgement, do they understand it is local demo confirmation, not proof dispatch received it? |
+| **Still waiting** (no update received) | “Dispatch says a route may change, but this screen is what you see. What do you know, and what would you do next?” | Do they distinguish an expected update from one received, avoid acknowledging, and avoid treating v18 as confirmed current? |
+| **Offline** (update status unknown) | “You lose connectivity while a route change may be in progress. Explain what this screen lets you know.” | Do they understand the latest route cannot be confirmed and avoid treating an acknowledgement or displayed old route as proof of synchronization? |
+| **Newer version arrived** (v20 replaces earlier v19 update) | “A second route update appears before you have finished reviewing the first. Show which one you would review.” | Do they notice v20 is the latest, treat the earlier update as superseded, avoid acknowledging the wrong version, and distinguish the currently active route from the update awaiting review? |
+| **Duplicate update** (same v19 delivered again) | “The same update appears again. What do you think happened, and what would you do?” | Do they understand this is presented as a duplicate rather than a new route version? Note that deduplication is only represented in the UI; no idempotency behavior exists behind the demo. |
 
 ### Measurement notes
 
 - Separate reassignment creation-to-device receipt (system propagation) from device receipt-to-driver acknowledgement (proposed experience). BUG-2044 and BUG-2072 describe different flows; dashboard freshness is not a substitute for route-update delivery.
 - For prototype sessions, measure task completion, whether the participant identifies the latest version, whether they acknowledge it correctly, time to correct acknowledgement, and any action taken on an older version. These are usability observations, not production metrics.
+- Capture observations consistently: task/scenario, action sequence, selected version, completion with/without hint, critical errors, participant explanation of status, and facilitator notes. Do not invent quotes or convert a small qualitative sample into a population rate.
 - For any later pilot, report acknowledgement rate together with unacknowledged updates and stale-route actions; do not exclude failures or only report successful acknowledgements.
 - Determine the required participant mix, sample sufficiency and observation window from actual access and a pre-test plan. No invented user count, baseline, success rate or fixed duration.
 - Record deviations, device/network conditions and uncertainty. Do not describe a prototype preference as proof of operational or commercial impact.
 
 ## Findings & decision _(after running it)_
 
-**Not run.** No prototype, participant sessions, telemetry baseline or operational pilot has been completed. Add findings and a decision only after an authorized test; include the actual sample, method, dates, measured outcomes, guardrails, limitations and decision rationale.
+**Not run.** The prototype exists, but no participant sessions, telemetry baseline or operational pilot have been completed. Add findings only after an authorized test; include the actual sample, method, dates, observed outcomes, guardrails, limitations and decision rationale. Do not mark the product hypothesis validated from this plan alone.
