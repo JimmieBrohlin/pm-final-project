@@ -40,7 +40,7 @@
     button { font: inherit; }
 
     button:focus-visible {
-      outline: 3px solid #73a7ff;
+      outline: 3px solid var(--blue);
       outline-offset: 3px;
     }
 
@@ -48,6 +48,7 @@
 
     .topbar {
       display: flex;
+      flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
       gap: 16px;
@@ -217,7 +218,7 @@
       font-weight: 700;
     }
     .scenario-button:hover { border-color: #9dbcf0; color: #164b98; background: #f5f8ff; }
-    .disclaimer { margin: 18px auto 0; max-width: 780px; color: #6b778c; font-size: 11px; line-height: 1.6; text-align: center; }
+    .disclaimer { margin: 18px auto 0; max-width: 780px; color: #626f84; font-size: 11px; line-height: 1.6; text-align: center; }
 
     @media (max-width: 760px) {
       .page { width: min(560px, calc(100% - 24px)); padding-top: 18px; }
@@ -506,16 +507,23 @@
       }
 
       reviewButton.addEventListener("click", () => {
-        if (state === "received" || state === "duplicate" || state === "superseded") setState("reviewed");
+        if (state === "received" || state === "duplicate" || state === "superseded") {
+          setState("reviewed");
+          acknowledgeButton.focus();
+        }
       });
 
       acknowledgeButton.addEventListener("click", () => {
-        if (state === "reviewed") setState("acknowledged");
+        if (state === "reviewed") {
+          setState("acknowledged");
+          backButton.focus();
+        }
       });
 
       backButton.addEventListener("click", () => {
         latestVersion = 19;
         setState("received");
+        reviewButton.focus();
       });
 
       document.querySelectorAll("[data-scenario]").forEach((button) => {
