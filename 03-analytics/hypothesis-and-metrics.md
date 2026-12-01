@@ -8,6 +8,8 @@
 
 **Preliminary course draft:** The RouteLogic scenario, interviews and bug reports are fictional; no real telemetry, customer validation or experiment results are available. This narrows the Module 1 problem framing using the more specific driver/dispatcher reports in Module 2. It is a hypothesis to test, not a proven product opportunity.
 
+**Module 2 handoff:** The driver/route-change framing is captured in the [Exercise 2 response](../02-discovery/competitive-and-journey-exercise2.md) and its [four-stage future-state map](../02-discovery/future-state-journey.html). Treat the map as a proposed experience, not user-tested evidence. The alert concept starts after device receipt; it does not claim to reduce BUG-2044's reported propagation delay or resolve BUG-2072's separate dashboard-status lag.
+
 > Based on fictional reports that route reassignments reach drivers late and have no push notification (UXR-02, BUG-2044), I believe that showing drivers a clear, actionable alert when a new route version reaches their app will increase the share of route changes acknowledged before the next route-dependent action. I will protect delivery and proof-of-delivery integrity, stale-route action rate, and enterprise reporting availability. I will compare results with a measured baseline and make a go/no-go decision after a representative, instrumented pilot; the minimum meaningful improvement, guardrail thresholds and pilot window must be agreed before testing.
 
 ## Success metrics
