@@ -51,3 +51,9 @@ Use the scenario buttons in the prototype to set up each state. Give the partici
 ## Findings & decision _(after running it)_
 
 **Not run.** The prototype exists, but no participant sessions, telemetry baseline or operational pilot have been completed. Add findings only after an authorized test; include the actual sample, method, dates, observed outcomes, guardrails, limitations and decision rationale. Do not mark the product hypothesis validated from this plan alone.
+
+### Prototype technical smoke check _(not user research)_
+
+**Technical check only:** The standalone page was served from the repository using `python -m http.server 8766 --bind 127.0.0.1` and opened in a desktop browser at a 1280 × 720 viewport. Twelve automated browser assertions passed across initial render, route-stop rendering, review/acknowledgement, reset, delayed, offline, superseded v20, and duplicate states. A screenshot confirmed the desktop layout rendered. The page referenced no external assets. This checks implementation behavior only; it is not participant feedback, usability validation, accessibility certification, mobile-device testing, or evidence that the underlying product workflow is safe or effective.
+
+To repeat the smoke check, serve the repo root with the command above and open `http://127.0.0.1:8766/04-roadmap/route-change-alert-prototype.html`. Use the scenario controls and verify: the received v19 update starts against current v18; Review reveals acknowledgement; acknowledgement changes the simulated route to the acknowledged version while explicitly disclaiming dispatch receipt; Back resets to the received update; Still waiting and Offline expose no review/acknowledgement action; Newer version arrived keeps v18 active until v20 is reviewed and acknowledged; Duplicate update is labelled as a duplicate. All names, stops and versions are fictional.
