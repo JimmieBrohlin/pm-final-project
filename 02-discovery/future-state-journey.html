@@ -1,0 +1,288 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Provisional four-stage future-state journey for the fictional RouteLogic course case.">
+  <title>RouteLogic future-state journey - course-case draft</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #172033;
+      --muted: #52627a;
+      --line: #d7dfeb;
+      --paper: #fff;
+      --canvas: #f3f6fb;
+      --blue: #155eef;
+      --pale-blue: #edf4ff;
+      --green: #176b48;
+      --pale-green: #eaf8f1;
+      --amber: #7a4800;
+      --pale-amber: #fff4df;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--canvas);
+      color: var(--ink);
+      font: 15px/1.45 system-ui, -apple-system, "Segoe UI", sans-serif;
+    }
+    .page { max-width: 1440px; margin: auto; padding: 28px clamp(16px, 4vw, 52px); }
+    header {
+      padding: clamp(22px, 4vw, 42px);
+      border-radius: 22px;
+      background: #102a56;
+      color: white;
+    }
+    .eyebrow {
+      margin: 0 0 10px;
+      color: #b7ceff;
+      font-size: .75rem;
+      font-weight: 800;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+    }
+    h1 { margin: 0; font-size: clamp(2rem, 4.5vw, 3.4rem); line-height: 1.05; }
+    header p:last-child { max-width: 940px; margin: 14px 0 0; color: #e2eaff; }
+    main { display: grid; gap: 18px; margin-top: 18px; }
+    section {
+      padding: clamp(18px, 3vw, 28px);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      background: var(--paper);
+      box-shadow: 0 5px 18px rgb(23 32 51 / 4%);
+    }
+    h2 { margin: 0 0 10px; font-size: 1.3rem; }
+    h3 { margin: 0 0 12px; font-size: 1.2rem; line-height: 1.2; }
+    p { margin: 0 0 10px; }
+    .hook {
+      border-left: 4px solid var(--blue);
+      padding: 12px 16px;
+      background: var(--pale-blue);
+      color: #14294d;
+      font-size: 1.05rem;
+      font-weight: 700;
+    }
+    .persona { margin-top: 14px; color: var(--muted); }
+    .timeline {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+      counter-reset: stage;
+    }
+    .stage {
+      position: relative;
+      min-width: 0;
+      border: 1px solid var(--line);
+      border-top: 5px solid var(--blue);
+      border-radius: 14px;
+      padding: 18px;
+      background: linear-gradient(180deg, var(--pale-blue), white 140px);
+      counter-increment: stage;
+    }
+    .stage::before {
+      content: counter(stage, decimal-leading-zero);
+      display: grid;
+      place-items: center;
+      width: 38px;
+      height: 38px;
+      margin-bottom: 12px;
+      border-radius: 50%;
+      background: var(--blue);
+      color: white;
+      font-weight: 850;
+    }
+    .field { margin-top: 14px; }
+    .label {
+      display: block;
+      margin-bottom: 4px;
+      color: var(--muted);
+      font-size: .7rem;
+      font-weight: 850;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+    }
+    .action {
+      padding: 10px 11px;
+      border-radius: 9px;
+      background: var(--pale-green);
+      color: #124a34;
+      font-weight: 720;
+    }
+    .action span { color: var(--green); font-weight: 900; }
+    .state {
+      padding: 10px 11px;
+      border-radius: 9px;
+      background: #f1f4f8;
+      color: #29364b;
+      font-size: .9rem;
+    }
+    .pain { color: #34445c; font-size: .9rem; }
+    .caveat {
+      border-left: 4px solid #e3a32b;
+      border-radius: 0 10px 10px 0;
+      padding: 12px 15px;
+      background: var(--pale-amber);
+      color: #573600;
+    }
+    .advantages {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+      margin: 14px 0 0;
+      padding: 0;
+      list-style: none;
+      counter-reset: benefit;
+    }
+    .advantages li {
+      counter-increment: benefit;
+      border: 1px solid #bfdfcf;
+      border-radius: 12px;
+      padding: 16px;
+      background: var(--pale-green);
+    }
+    .advantages li::before {
+      content: counter(benefit);
+      display: inline-grid;
+      place-items: center;
+      width: 25px;
+      height: 25px;
+      margin-right: 7px;
+      border-radius: 50%;
+      background: var(--green);
+      color: white;
+      font-size: .8rem;
+      font-weight: 850;
+    }
+    .small { color: var(--muted); font-size: .86rem; }
+    footer { padding: 4px 2px 0; color: var(--muted); font-size: .82rem; }
+    a { color: #1049b8; }
+    a:focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; }
+    @media (max-width: 940px) {
+      .timeline { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 580px) {
+      .page { padding: 12px; }
+      header { border-radius: 15px; }
+      section { border-radius: 14px; }
+      .timeline, .advantages { grid-template-columns: 1fr; }
+    }
+    @media print {
+      @page { size: landscape; margin: 10mm; }
+      body { background: white; font-size: 10pt; }
+      .page { max-width: none; padding: 0; }
+      header { padding: 20px; border-radius: 0; print-color-adjust: exact; }
+      header h1 { font-size: 27pt; }
+      main { gap: 10px; margin-top: 10px; }
+      section { padding: 14px; border-radius: 0; box-shadow: none; break-inside: avoid; }
+      .timeline { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+      .stage { padding: 12px; }
+      .field { margin-top: 9px; }
+      .advantages { gap: 8px; margin-top: 8px; }
+      .advantages li { padding: 10px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header>
+      <p class="eyebrow">RouteLogic Velocity · Module 2 · Future-state journey</p>
+      <h1>From route change to informed action</h1>
+      <p>Four-stage opportunity map for the fictional course case. The proposed experience begins only after an update reaches the driver's device.</p>
+    </header>
+
+    <main>
+      <section aria-labelledby="framing">
+        <h2 id="framing">Persona, goal &amp; value proposition</h2>
+        <p class="hook">RouteLogic's valued enterprise reporting may not offset frontline adoption and renewal risk if drivers cannot reliably act on route changes during time-sensitive work.</p>
+        <p class="persona"><strong>Primary persona:</strong> A delivery driver who follows assigned routes and needs to respond to changes during the workday. <strong>Goal:</strong> Complete deliveries efficiently using the correct, up-to-date route.</p>
+        <p class="small"><strong>Proposed value:</strong> Make a new route version visible and acknowledgeable once it reaches the driver's app, while preserving the enterprise reporting the account values.</p>
+      </section>
+
+      <section aria-labelledby="timeline-heading">
+        <h2 id="timeline-heading">Future state · four stages</h2>
+        <div class="timeline">
+          <article class="stage">
+            <h3>Route change created</h3>
+            <div class="field">
+              <span class="label">User Action</span>
+              <p class="action">Dispatcher reassigns a route <span>→</span> starts a new route version.</p>
+            </div>
+            <div class="field">
+              <span class="label">Internal State</span>
+              <p class="state">A change is initiated; device receipt and current-version status are not yet confirmed.</p>
+            </div>
+            <div class="field">
+              <span class="label">Pain Point Addressed</span>
+              <p class="pain">Frames the handoff; does not reduce the reported 8–15-minute propagation delay.</p>
+            </div>
+          </article>
+
+          <article class="stage">
+            <h3>Update reaches device</h3>
+            <div class="field">
+              <span class="label">User Action</span>
+              <p class="action">Driver sees a received-update alert <span>→</span> notices a newer route version.</p>
+            </div>
+            <div class="field">
+              <span class="label">Internal State</span>
+              <p class="state">The proposed UI marks the version received and pending review; this is simulated in the prototype.</p>
+            </div>
+            <div class="field">
+              <span class="label">Pain Point Addressed</span>
+              <p class="pain">Targets missing in-app visibility after receipt; does not guarantee delivery or push timing.</p>
+            </div>
+          </article>
+
+          <article class="stage">
+            <h3>Review what changed</h3>
+            <div class="field">
+              <span class="label">User Action</span>
+              <p class="action">Driver opens the update summary <span>→</span> understands the version before acknowledging.</p>
+            </div>
+            <div class="field">
+              <span class="label">Internal State</span>
+              <p class="state">The proposed screen shows the version and supplied change details for review.</p>
+            </div>
+            <div class="field">
+              <span class="label">Pain Point Addressed</span>
+              <p class="pain">Aims to clarify which route changed; content accuracy and usefulness need validation.</p>
+            </div>
+          </article>
+
+          <article class="stage">
+            <h3>Acknowledge reviewed version</h3>
+            <div class="field">
+              <span class="label">User Action</span>
+              <p class="action">Driver acknowledges the reviewed version <span>→</span> sees which version was locally confirmed.</p>
+            </div>
+            <div class="field">
+              <span class="label">Internal State</span>
+              <p class="state">The prototype records local demo acknowledgement only; dispatch receipt is not confirmed.</p>
+            </div>
+            <div class="field">
+              <span class="label">Pain Point Addressed</span>
+              <p class="pain">Could make driver review explicit; dispatch visibility and safe next-step policy remain unknown.</p>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section aria-labelledby="advantages-heading">
+        <h2 id="advantages-heading">Potential advantages over the reported manual workaround</h2>
+        <p class="caveat"><strong>Hypotheses, not proven competitive advantages.</strong> UXR-02 reports a dispatcher using a WhatsApp group as the “real system.” The case does not establish who sends or receives messages, whether drivers see them, or how the unnamed competitor performs.</p>
+        <ol class="advantages">
+          <li><strong>In-app route summary</strong> → could reduce dependence on a separate WhatsApp workaround.</li>
+          <li><strong>Version-specific review</strong> → could clarify which route the driver intended to acknowledge.</li>
+          <li><strong>Driver workflow plus valued reporting</strong> → could address frontline friction without discarding enterprise value.</li>
+        </ol>
+        <p class="small" style="margin-top:12px"><strong>Evidence:</strong> UXR-02 and BUG-2044 (fictional case inputs). The reported 8–15-minute app propagation delay remains a separate problem; dashboard status lag (BUG-2072, 20–60 minutes) is another distinct flow.</p>
+      </section>
+    </main>
+    <footer>
+      Provisional course-case draft, not user-tested or validated. The existing alert prototype simulates the flow after device receipt; it does not reduce propagation time or confirm dispatch received an acknowledgement. <a href="journey-map.html">Open the broader current-state and future-state journey map</a>.
+    </footer>
+  </div>
+</body>
+</html>
