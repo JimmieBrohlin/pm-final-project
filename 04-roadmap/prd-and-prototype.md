@@ -4,6 +4,14 @@
 > Do the lab in the **Module 4 · Exercise 2 Guide** (linked from the Module 4 deck), then click **⬇ Download .md** — it saves as this exact file. Commit it here.
 > It deepens the top feature from your `roadmap-prd-prototype.md` and feeds the **Roadmap, PRD & Prototype** slide of your Module 6 deck.
 
+## Completed Lab 2 materials
+
+The preliminary draft below is preserved. The completed Builder outputs and clickable prototype are available here:
+
+- [Final PRD Builder export](module-4-lab-2-prd-builder-export.md)
+- [Completed Lab 2 Guide export](module-4-lab-2-guide-export.md)
+- [Interactive route-change prototype](route-change-alert-prototype.html)
+
 ## Responses
 
 **Preliminary PRD/course draft:** RouteLogic and all supporting research are fictional. This scope is a design hypothesis for the Module 4 lab, not an approved backlog item, engineering commitment, validated prototype, or customer-tested solution. No live dispatch or route data is available.

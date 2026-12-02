@@ -1,0 +1,247 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Outcome-driven Now, Next, Later roadmap for RouteLogic Velocity.">
+<title>RouteLogic Velocity | Product Roadmap</title>
+<style>
+:root {
+  color-scheme: dark;
+  --bg: #07162b;
+  --panel: #0e2038;
+  --panel-2: #122843;
+  --line: #263d59;
+  --text: #edf4ff;
+  --muted: #9eb0c7;
+  --blue: #70a9ff;
+  --green: #41d5a1;
+  --amber: #f2c56b;
+  --red: #f28a9b;
+  --slate: #a6b5c8;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: radial-gradient(ellipse at 18% 0%, #16335a 0, transparent 38%), var(--bg);
+  color: var(--text);
+  font: 15px/1.5 system-ui, "Segoe UI", sans-serif;
+}
+main { max-width: 1440px; margin: 0 auto; padding: 28px clamp(16px, 3vw, 42px) 48px; }
+.eyebrow { color: #82b8ff; font-size: 11px; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; }
+header { display: grid; grid-template-columns: minmax(0, 1fr) minmax(260px, 380px); gap: 24px; align-items: end; padding: 10px 0 24px; }
+h1 { margin: 8px 0; font-size: clamp(30px, 4vw, 48px); line-height: 1.05; letter-spacing: -.04em; }
+h2 { font-size: 18px; margin: 0; }
+h3 { font-size: 15px; margin: 0; }
+p { margin: 8px 0; }
+.lede { max-width: 70ch; color: var(--muted); }
+.meta { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+.chip { border: 1px solid var(--line); background: #0d2038cc; border-radius: 999px; padding: 5px 10px; color: #cbd9ea; font-size: 12px; }
+.outcome {
+  background: linear-gradient(135deg, #102845, #102238);
+  border: 1px solid #335478;
+  border-radius: 16px;
+  padding: 18px;
+}
+.outcome-title { color: var(--muted); font-size: 11px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; }
+.metric { display: flex; align-items: baseline; gap: 10px; margin: 7px 0 2px; }
+.metric strong { font-size: clamp(24px, 3vw, 34px); letter-spacing: -.04em; }
+.metric b { color: var(--green); font-size: 19px; }
+.outcome small { color: var(--muted); }
+.caveat { margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--line); color: #d3deeb; font-size: 12px; }
+.toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 8px 0 14px; }
+.toolbar-label { margin-right: 5px; color: var(--muted); font-size: 12px; }
+button {
+  font: inherit; color: #dce9f8; cursor: pointer; border: 1px solid var(--line);
+  border-radius: 8px; padding: 7px 12px; background: #10233b;
+}
+button:hover, button[aria-pressed="true"] { border-color: var(--blue); background: #18365b; color: white; }
+button:focus-visible, summary:focus-visible { outline: 3px solid var(--amber); outline-offset: 3px; }
+.legend { display: flex; flex-wrap: wrap; gap: 12px; margin: 0 0 18px; color: var(--muted); font-size: 11px; }
+.legend span { display: inline-flex; gap: 6px; align-items: center; }
+.key { width: 8px; height: 8px; border-radius: 50%; display: inline-block; }
+.board { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; align-items: stretch; }
+.lane { min-width: 0; min-height: 230px; background: #0c1e34d9; border: 1px solid var(--line); border-radius: 13px; overflow: hidden; }
+.lane.now { border-top: 3px solid var(--green); }
+.lane.next { border-top: 3px solid var(--blue); }
+.lane.later { border-top: 3px solid var(--slate); }
+.lane-head { padding: 13px 15px 11px; border-bottom: 1px solid var(--line); }
+.lane-heading { display: flex; justify-content: space-between; gap: 10px; align-items: center; }
+.lane-name { font-size: 13px; font-weight: 900; letter-spacing: .13em; }
+.lane.now .lane-name { color: var(--green); }
+.lane.next .lane-name { color: var(--blue); }
+.lane.later .lane-name { color: var(--slate); }
+.when { margin-top: 3px; color: var(--muted); font-size: 10px; letter-spacing: .06em; text-transform: uppercase; }
+.lane-count { color: var(--muted); font-size: 11px; }
+.lane-body { display: flex; flex-direction: column; gap: 9px; padding: 11px; }
+.card { border: 1px solid #2a405b; border-radius: 10px; background: linear-gradient(140deg, #152b46, #102239); overflow: hidden; }
+.card[hidden] { display: none; }
+.card summary { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: start; gap: 12px; list-style: none; padding: 12px; cursor: pointer; }
+.card summary::-webkit-details-marker { display: none; }
+.card summary::after { content: "+"; color: var(--muted); font-weight: 800; }
+.card[open] summary::after { content: "-"; }
+.card-title { font-weight: 800; font-size: 13px; line-height: 1.35; }
+.id { color: #8fbaff; font: 700 10px/1.4 ui-monospace, monospace; margin-right: 5px; }
+.badges { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 8px; }
+.badge { border-radius: 5px; padding: 3px 6px; font-size: 9px; font-weight: 800; letter-spacing: .03em; white-space: nowrap; }
+.badge.major { color: #a9ccff; background: #234b79; }
+.badge.quick { color: #89edc4; background: #14543f; }
+.badge.fill { color: #d2deed; background: #34475c; }
+.badge.sinker { color: #ffb1be; background: #633141; }
+.badge.score { color: #c3d1e2; background: #1b2f48; }
+.card-copy { padding: 0 12px 12px; color: #c4d2e3; font-size: 12px; }
+.empty { color: #8799ae; font-size: 12px; font-style: italic; padding: 13px 5px; }
+.cut-wrap { margin-top: 16px; border: 1px solid #5b3442; border-radius: 13px; background: #271b2a; overflow: hidden; }
+.cut-wrap summary { padding: 13px 16px; cursor: pointer; color: #ffb0bd; font-weight: 850; list-style: none; }
+.cut-wrap summary::-webkit-details-marker { display: none; }
+.cut-wrap summary::before { content: "＋ "; }
+.cut-wrap[open] summary::before { content: "− "; }
+.cut-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 9px; padding: 0 12px 12px; }
+.cut-grid .card { background: #291f2b; border-color: #583745; }
+.cut-grid .id { color: #ff9baa; }
+.footnote { margin: 14px 2px 0; color: var(--muted); font-size: 11px; }
+@media (max-width: 850px) {
+  header { grid-template-columns: 1fr; }
+  .board { grid-template-columns: 1fr; }
+  .lane { min-height: auto; }
+  .cut-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 520px) {
+  main { padding: 18px 12px 32px; }
+  .cut-grid { grid-template-columns: 1fr; }
+  .metric { flex-wrap: wrap; }
+}
+@media print {
+  :root { color-scheme: light; --bg: white; --text: #142236; --muted: #4a5b70; --line: #cbd5e1; }
+  body { background: white; color: #142236; }
+  main { max-width: none; padding: 12px; }
+  header { grid-template-columns: 1fr 330px; }
+  .toolbar { display: none; }
+  .lane, .outcome, .card, .cut-wrap { background: white; color: #142236; }
+  .card-copy, .chip, .footnote, .empty, .when, .lane-count { color: #43556b; }
+  .cut-grid { display: grid !important; }
+  .cut-wrap:not([open]) .cut-grid { display: grid; }
+  .board { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  details > * { display: block; }
+}
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <div>
+      <div class="eyebrow">Product roadmap · RouteLogic Velocity</div>
+      <h1>Make route changes easier to act on</h1>
+      <p class="lede">A focused pilot roadmap for the driver’s route-change experience. The outcome stays stable while the work can change as we learn.</p>
+      <div class="meta">
+        <span class="chip">2 engineers · 1 designer · 1 CS lead</span>
+        <span class="chip">Pilot · 4 weeks · 3 accounts</span>
+        <span class="chip">Now = pilot focus</span>
+      </div>
+    </div>
+    <section class="outcome" aria-label="Desired outcome and primary metric">
+      <div class="outcome-title">Outcome · drivers act on the latest route available on their device</div>
+      <div class="metric"><strong>75%</strong><span>assumed baseline</span><b>→ 85%</b></div>
+      <small>Proposed target during a four-week pilot; compare with control.</small>
+      <div class="caveat">Baseline and target are assumptions, not measured results. The alert can help after an update reaches the app; it does not fix the reported 8–15-minute propagation delay.</div>
+    </section>
+  </header>
+
+  <div class="toolbar" role="group" aria-label="Filter roadmap features">
+    <span class="toolbar-label">Show:</span>
+    <button type="button" data-filter="all" aria-pressed="true">All</button>
+    <button type="button" data-filter="Now" aria-pressed="false">Now</button>
+    <button type="button" data-filter="Next" aria-pressed="false">Next</button>
+    <button type="button" data-filter="Later" aria-pressed="false">Later</button>
+    <button type="button" data-filter="Cut" aria-pressed="false">Cut</button>
+  </div>
+  <div class="legend" aria-label="Value and effort quadrant legend">
+    <span><i class="key" style="background:var(--green)"></i>Quick Win</span>
+    <span><i class="key" style="background:var(--blue)"></i>Major Project</span>
+    <span><i class="key" style="background:var(--slate)"></i>Fill-In</span>
+    <span><i class="key" style="background:var(--red)"></i>Time Sinker</span>
+    <span>Value / Effort scores are 1–5</span>
+  </div>
+
+  <section class="board" aria-label="Now Next Later roadmap">
+    <section class="lane now" aria-labelledby="now-title">
+      <div class="lane-head"><div class="lane-heading"><span class="lane-name" id="now-title">NOW</span><span class="lane-count">1 feature</span></div><div class="when">Pilot · 4 weeks · 3 accounts</div></div>
+      <div class="lane-body">
+        <details class="card" data-lane="Now">
+          <summary><span><span class="card-title"><span class="id">B6</span>Driver Alert Notifications</span><span class="badges"><span class="badge major">Major Project</span><span class="badge score">Value 5 · Effort 3</span></span></span></summary>
+          <div class="card-copy">Directly prompts drivers about route changes once received, but cannot shorten the 8–15-minute propagation delay.</div>
+        </details>
+      </div>
+    </section>
+
+    <section class="lane next" aria-labelledby="next-title">
+      <div class="lane-head"><div class="lane-heading"><span class="lane-name" id="next-title">NEXT</span><span class="lane-count">0 features</span></div><div class="when">GA release · weeks 5–8</div></div>
+      <div class="lane-body"><p class="empty">Nothing committed yet. Revisit after pilot learning.</p></div>
+    </section>
+
+    <section class="lane later" aria-labelledby="later-title">
+      <div class="lane-head"><div class="lane-heading"><span class="lane-name" id="later-title">LATER</span><span class="lane-count">3 features</span></div><div class="when">Backlog · direction, not commitment</div></div>
+      <div class="lane-body">
+        <details class="card" data-lane="Later">
+          <summary><span><span class="card-title"><span class="id">B1</span>One-Click Compliance Checklist</span><span class="badges"><span class="badge fill">Fill-In</span><span class="badge score">Value 3 · Effort 2</span></span></span></summary>
+          <div class="card-copy">M3 shows a 14.6-minute compliance step versus a 3-minute benchmark; valuable pain, but not directly tied to the driver metric.</div>
+        </details>
+        <details class="card" data-lane="Later">
+          <summary><span><span class="card-title"><span class="id">B3</span>Shift Handoff Wizard</span><span class="badges"><span class="badge sinker">Time Sinker</span><span class="badge score">Value 2 · Effort 3</span></span></span></summary>
+          <div class="card-copy">Better handoffs may help coordination, but impact on current-route usage is indirect.</div>
+        </details>
+        <details class="card" data-lane="Later">
+          <summary><span><span class="card-title"><span class="id">B4</span>Mobile-First Coordinator Dashboard</span><span class="badges"><span class="badge sinker">Time Sinker</span><span class="badge score">Value 2 · Effort 4</span></span></span></summary>
+          <div class="card-copy">A broader coordinator dashboard does not directly ensure drivers use the latest route.</div>
+        </details>
+      </div>
+    </section>
+  </section>
+
+  <details class="cut-wrap">
+    <summary>CUT LIST · 6 features outside this pilot</summary>
+    <div class="cut-grid">
+      <details class="card" data-lane="Cut">
+        <summary><span><span class="card-title"><span class="id">B2</span>Smart Daily Report Auto-Fill</span><span class="badges"><span class="badge sinker">Time Sinker</span><span class="badge score">Value 1 · Effort 4</span></span></span></summary>
+        <div class="card-copy">Report automation does not address route updates reaching or being used by drivers.</div>
+      </details>
+      <details class="card" data-lane="Cut">
+        <summary><span><span class="card-title"><span class="id">B5</span>Step Progress Indicator</span><span class="badges"><span class="badge fill">Fill-In</span><span class="badge score">Value 2 · Effort 1</span></span></span></summary>
+        <div class="card-copy">Showing workflow progress does not show route version or directly prompt the driver.</div>
+      </details>
+      <details class="card" data-lane="Cut">
+        <summary><span><span class="card-title"><span class="id">B7</span>Contextual AI ETA Display</span><span class="badges"><span class="badge sinker">Time Sinker</span><span class="badge score">Value 1 · Effort 3</span></span></span></summary>
+        <div class="card-copy">Predictive ETA does not address late route changes or use of the latest route.</div>
+      </details>
+      <details class="card" data-lane="Cut">
+        <summary><span><span class="card-title"><span class="id">B8</span>Fleet Analytics Manager View</span><span class="badges"><span class="badge sinker">Time Sinker</span><span class="badge score">Value 1 · Effort 4</span></span></span></summary>
+        <div class="card-copy">Manager analytics do not directly change drivers’ route-change behavior.</div>
+      </details>
+      <details class="card" data-lane="Cut">
+        <summary><span><span class="card-title"><span class="id">B9</span>Compliance Audit Trail Export</span><span class="badges"><span class="badge fill">Fill-In</span><span class="badge score">Value 1 · Effort 2</span></span></span></summary>
+        <div class="card-copy">Audit export may help compliance traceability, but not current-route usage.</div>
+      </details>
+      <details class="card" data-lane="Cut">
+        <summary><span><span class="card-title"><span class="id">B10</span>In-App Coordinator Training</span><span class="badges"><span class="badge fill">Fill-In</span><span class="badge score">Value 1 · Effort 2</span></span></span></summary>
+        <div class="card-copy">Coordinator training does not address real-time driver route changes.</div>
+      </details>
+    </div>
+  </details>
+  <p class="footnote">Cut means out of this pilot’s scope, not “never build.” The compliance outcome in the case and the selected driver metric are not fully aligned; revisit that trade-off as evidence changes.</p>
+</main>
+<script>
+document.querySelectorAll("[data-filter]").forEach((button) => {
+  button.addEventListener("click", () => {
+    const filter = button.dataset.filter;
+    document.querySelectorAll("[data-filter]").forEach((item) => {
+      item.setAttribute("aria-pressed", String(item === button));
+    });
+    document.querySelectorAll(".card[data-lane]").forEach((card) => {
+      card.hidden = filter !== "all" && card.dataset.lane !== filter;
+    });
+    if (filter === "Cut") document.querySelector(".cut-wrap").open = true;
+  });
+});
+</script>
+</body>
+</html>
