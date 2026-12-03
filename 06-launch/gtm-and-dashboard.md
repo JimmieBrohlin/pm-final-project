@@ -4,6 +4,13 @@
 > Do the lab in the **Module 6 · Exercise Guide** (linked from the Module 6 deck), then click **⬇ Download .md** — it saves as this exact file. Commit it here.
 > It becomes the **GTM Strategy & Success Dashboard** slide of your Module 6 final deck.
 
+## Completed Module 6 exercise
+
+The latest proposed launch plan and exercise responses are preserved in the exports below. The earlier preliminary draft remains unchanged for context. The pilot has not been conducted and remains conditional on approval and readiness.
+
+- [GTM Builder launch plan](module-6-gtm-builder-export.md)
+- [Completed Lab Guide export](module-6-lab-guide-export.md)
+
 ## Go-to-market summary
 
 _A concise overview of your launch plan: channels, launch size, and overall strategy._
