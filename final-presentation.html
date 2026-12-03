@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>RouteLogic Velocity, Product Management Foundations Final Project</title>
+<style>
+@import url('../../../../../assets/fonts/ps-fonts.css');
+:root{--bg:#07162C;--fg:#ffffff;--muted:rgba(255,255,255,0.72);--line:rgba(255,255,255,0.10);--card:rgba(255,255,255,0.04);--acc:#3b82f6}
+*{box-sizing:border-box}html,body{margin:0}
+body{background:var(--bg);color:var(--fg);font-family:'Saans',-apple-system,BlinkMacSystemFont,sans-serif;line-height:1.55}
+body::before{content:'';position:fixed;inset:0;background:radial-gradient(ellipse 80% 60% at 50% 0%,color-mix(in srgb,var(--acc) 14%,transparent) 0%,transparent 60%),radial-gradient(ellipse 60% 40% at 90% 90%,rgba(168,139,250,0.08) 0%,transparent 60%);pointer-events:none}
+main{position:relative;max-width:1100px;margin:0 auto;padding:72px 32px 40px}
+h1,h2{font-family:'Saans',sans-serif;letter-spacing:-0.01em;margin:0}
+a{color:var(--acc)}
+.hero{text-align:center;margin-bottom:88px}
+.badge{display:inline-block;font-size:11px;font-weight:900;letter-spacing:0.16em;text-transform:uppercase;color:var(--acc);background:color-mix(in srgb,var(--acc) 12%,transparent);border:1px solid color-mix(in srgb,var(--acc) 40%,transparent);border-radius:999px;padding:6px 14px;margin-bottom:24px}
+.hero h1{font-size:clamp(40px,6.5vw,72px);font-weight:900;line-height:1.04;margin-bottom:20px;background:linear-gradient(135deg,#ffffff 0%,var(--acc) 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero .who{font-size:16px;color:var(--muted);margin-bottom:26px}
+.cta{display:inline-block;background:var(--acc);color:#07162C;text-decoration:none;padding:12px 26px;border-radius:999px;font-weight:800;font-size:14px}
+section{margin-bottom:88px}
+.eyebrow{font-size:11px;font-weight:900;letter-spacing:0.18em;text-transform:uppercase;color:var(--acc);margin-bottom:10px}
+section h2{font-size:clamp(28px,3.8vw,42px);font-weight:800;margin-bottom:10px}
+.lede{color:var(--muted);font-size:16px;max-width:720px;margin:0 0 30px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px}
+.m-card{background:var(--card);border:1px solid color-mix(in srgb,var(--col) 40%,transparent);border-radius:14px;overflow:hidden}
+.m-head{padding:16px 20px;background:linear-gradient(135deg,color-mix(in srgb,var(--col) 20%,transparent),transparent 75%);border-bottom:1px solid color-mix(in srgb,var(--col) 25%,transparent)}
+.m-num{font-size:11px;font-weight:900;letter-spacing:0.14em;text-transform:uppercase;color:var(--col);margin-bottom:4px}
+.m-name{font-size:18px;font-weight:800}
+.m-body{padding:14px 20px 18px}
+.in-label{font-size:10.5px;font-weight:900;letter-spacing:0.12em;text-transform:uppercase;color:var(--col);margin-bottom:6px}
+.m-body p,.in-card p{margin:0 0 8px;font-size:14px}
+.m-body h4{font-size:12px;font-weight:900;letter-spacing:0.08em;text-transform:uppercase;color:var(--col);margin:14px 0 6px}.m-body h4:first-child{margin-top:0}
+.m-body ul{margin:0 0 8px;padding-left:18px;font-size:14px}.m-body li{margin-bottom:4px}
+.missing{color:var(--muted);font-style:italic}
+.in-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.in-card{background:var(--card);border:1px solid color-mix(in srgb,var(--col) 40%,transparent);border-radius:14px;padding:22px 24px}
+.in-card p{font-size:16px;font-weight:600}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:32px 20px;border-top:1px solid var(--line)}
+@media(max-width:800px){.in-grid{grid-template-columns:1fr}main{padding:56px 20px 30px}}
+</style>
+</head>
+<body>
+<main>
+<section class="hero"><span class="badge">Product Management Foundations &middot; Final Project</span><h1>RouteLogic Velocity</h1><p class="who">Jimmie Brohlin</p><a class="cta" href="https://github.com/JimmieBrohlin/pm-final-project" target="_blank" rel="noopener">View the repo &rarr;</a></section>
+<section><div class="eyebrow">The product</div><h2>From problem to launch</h2><p class="lede">One product carried through every stage of the product development life cycle, one deliverable per module.</p><div class="grid"><div class="m-card" style="--col:#34d399"><div class="m-head"><div class="m-num">1 &middot; Module 1</div><div class="m-name">Problem Hook &amp; Value Proposition</div></div><div class="m-body"><h4>Problem &amp; value</h4><p>RouteLogic gives enterprise customers powerful tools, but everyday tasks can be harder than they need to be. Dispatchers report that route changes may reach drivers late and use WhatsApp as a workaround. Our idea is to make a received route change clear and easy for the driver to review.</p></div></div><div class="m-card" style="--col:#34d399"><div class="m-head"><div class="m-num">1 &middot; Module 3</div><div class="m-name">Data-Backed Hypothesis</div></div><div class="m-body"><h4>Hypothesis &amp; metric</h4><p>If drivers can see and acknowledge a route update once it reaches their device, more route-dependent actions will use the latest version available on that device. We will also watch for notification distraction. The baseline and target still need validation.</p></div></div><div class="m-card" style="--col:#22d3ee"><div class="m-head"><div class="m-num">2 &middot; Module 2</div><div class="m-name">Competitive Analysis &amp; Journey Map</div></div><div class="m-body"><p><strong>User and problem:</strong> The primary user is a delivery driver who needs current route instructions. In the fictional case, a dispatcher reports using WhatsApp to coordinate route changes because updates can be delayed.</p><p><strong>Alternative:</strong> The customer is considering an unnamed competitor, but we do not have enough information to compare its features or performance with RouteLogic.</p><p><strong>Future journey:</strong> Once a route update reaches the device, the driver sees what changed, reviews the new route and acknowledges the version before continuing.</p><p><a href="https://github.com/JimmieBrohlin/pm-final-project/blob/main/02-discovery/future-state-journey.html" target="_blank" rel="noopener">View the future-state journey map</a></p></div></div><div class="m-card" style="--col:#60a5fa"><div class="m-head"><div class="m-num">3 &middot; Module 4</div><div class="m-name">Roadmap, PRD &amp; Prototype</div></div><div class="m-body"><p><strong>Now:</strong> Focus on the Driver Route-Change Alert. A proposed four-week pilot would help us learn whether drivers use the latest route available on their device.</p><p><strong>Next:</strong> No feature committed yet; decide based on pilot learning.</p><p><strong>Later:</strong> Consider a compliance checklist, shift handoff support and a mobile-first coordinator dashboard.</p><p><strong>PRD &amp; prototype:</strong> When a new route version reaches the device, the driver can review the changes and acknowledge that specific version. The feature does not fix the upstream delivery delay.</p><p><a href="https://github.com/JimmieBrohlin/pm-final-project/blob/main/04-roadmap/routelogic-velocity-now-next-later-roadmap.html" target="_blank" rel="noopener">View the roadmap</a></p></div></div><div class="m-card" style="--col:#3b82f6"><div class="m-head"><div class="m-num">4 &middot; Module 5</div><div class="m-name">Experimentation Plan</div></div><div class="m-body"><p><strong>Not completed:</strong> Module 5 was skipped during the course. No experiment or user test has been conducted.</p><p><strong>Possible next step:</strong> Test whether drivers understand and acknowledge a route update in the prototype before considering a live pilot.</p></div></div><div class="m-card" style="--col:#818cf8"><div class="m-head"><div class="m-num">5 &middot; Module 6</div><div class="m-name">GTM Launch Plan &amp; Success Dashboard</div></div><div class="m-body"><p><strong>Goal and audience:</strong> Increase engagement with route updates among drivers, with dispatchers and operations leads supporting the rollout.</p><p><strong>Launch:</strong> A targeted, four-week pilot with three accounts, subject to readiness and approval. No pilot has been run.</p><p><strong>Channels:</strong> In-app guidance, customer briefings and a pilot email. A short demo, guide and support FAQ would prepare the teams.</p><p><strong>Measures:</strong> Track acknowledgement before the next action and use of the latest route available on the device. Watch for notification distraction. Baselines and thresholds still need to be established.</p></div></div></div></section>
+<section><div class="eyebrow">Module 6</div><h2>Individual Insights</h2><p class="lede">Where the work was hardest, the moment my thinking changed, and what I learned.</p><div class="in-grid"><div class="in-card" style="--col:#22d3ee"><div class="in-label">Friction points</div><p>It was not always easy to tell what we knew from the case and what we were assuming. Writing down those assumptions helped me keep the proposal realistic.</p></div><div class="in-card" style="--col:#a78bfa"><div class="in-label">Aha moment</div><p>My aha moment was realizing how easy it is to jump straight to a feature before understanding the problem. I started thinking more about what should be different for the user. I also realized that a useful solution can address one part of a bigger problem without solving everything at once.</p></div><div class="in-card" style="--col:#fbbf24"><div class="in-label">Key learnings</div><p>I learned that a good metric should reflect the change we want to see, not just give us a number to track. I’ll also take with me that prioritization means deciding what not to do yet, even when other ideas have value. And I’ll think beyond the feature itself: how people will hear about it, understand it and get support.</p></div></div></section>
+<footer>Jimmie Brohlin &middot; Product Management Foundations &middot; Final Project</footer>
+</main>
+</body>
+</html>

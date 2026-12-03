@@ -13,8 +13,8 @@
       background: #f5f7fb;
       --muted: #64748b;
       --line: #e2e8f0;
-      --blue: #1769e0;
-      --blue-soft: #eaf2ff;
+      --blue: #087c71;
+      --blue-soft: #e6f5f2;
       --green: #157347;
       --green-soft: #eaf7ef;
       --amber: #80500a;
@@ -23,16 +23,22 @@
       --red-soft: #fff0ee;
     }
     * { box-sizing: border-box; }
-    body { margin: 0; min-height: 100vh; background: radial-gradient(ellipse at 12% 0%, #e8f1ff, transparent 34rem), #f5f7fb; }
+    body {
+      margin: 0; min-height: 100vh;
+      background-color: #edf4f4;
+      background-image: radial-gradient(ellipse at 15% 0%, #dceeea 0, transparent 38rem),
+        repeating-linear-gradient(35deg, transparent 0 90px, #b5d4ce20 91px 93px, transparent 94px 185px);
+    }
     button { font: inherit; }
-    button:focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; }
+    button:focus-visible, summary:focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; }
     button:disabled { cursor: not-allowed; opacity: .5; }
-    .page { width: min(1050px, calc(100% - 32px)); margin: auto; padding: 24px 0 42px; }
+    .page { width: min(1180px, calc(100% - 32px)); margin: auto; padding: 24px 0 42px; }
     .topbar, .row, .screen-nav, .actions, .sim-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
     .topbar { justify-content: space-between; margin-bottom: 26px; }
-    .brand { font-weight: 800; letter-spacing: -.02em; }
+    .brand { display: flex; align-items: center; gap: 10px; font-size: 17px; font-weight: 800; letter-spacing: -.02em; }
+    .brand-icon { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 11px; background: #087c71; color: white; font-size: 20px; }
     .badge { padding: 6px 10px; border: 1px solid #f1d59c; border-radius: 999px; background: #fff8e8; color: #79500a; font-size: 11px; font-weight: 800; text-transform: uppercase; }
-    .intro { max-width: 700px; margin: 0 auto 22px; text-align: center; }
+    .intro { max-width: 770px; margin: 0 auto 22px; text-align: center; }
     .eyebrow, .label { color: var(--muted); font-size: 11px; font-weight: 750; letter-spacing: .08em; text-transform: uppercase; }
     .eyebrow { color: var(--blue); }
     h1 { margin: 8px 0; font-size: clamp(29px, 5vw, 42px); line-height: 1.1; letter-spacing: -.04em; }
@@ -42,15 +48,41 @@
     .nav-button, .button, .scenario-button { border: 1px solid #d8e0eb; border-radius: 9px; background: white; color: #34445e; cursor: pointer; font-weight: 720; }
     .nav-button { padding: 8px 12px; font-size: 12px; }
     .nav-button[aria-current="step"] { border-color: var(--blue); color: #164b98; background: var(--blue-soft); }
-    .workspace { display: grid; grid-template-columns: minmax(0, 1fr) minmax(300px, .82fr); gap: 16px; align-items: start; }
-    .panel { border: 1px solid var(--line); border-radius: 16px; background: white; box-shadow: 0 12px 34px #172b4d0d; }
-    .screen { padding: 22px; }
+    .workspace { display: grid; grid-template-columns: minmax(0, 1fr) minmax(290px, .85fr); gap: 24px; align-items: start; }
+    .panel { border: 1px solid #dce8e7; border-radius: 18px; background: white; box-shadow: 0 12px 34px #173c380d; }
+    .phone { width: min(100%, 440px); min-width: 0; margin: 0 auto; padding: 9px; border: 2px solid #344d54; border-radius: 35px; background: #19333b; box-shadow: 0 18px 35px #173c3826; }
+    .phone-inner { overflow: hidden; border-radius: 25px; background: white; }
+    .phone-header { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 17px 18px 13px; border-bottom: 1px solid #e8eeee; }
+    .phone-header strong { color: #155c56; font-size: 13px; }
+    .phone-header span { color: #566d73; font-size: 10px; }
+    .guide { margin: 14px 14px 0; padding: 14px; border: 1px solid #a8d7ca; border-radius: 12px; background: #eaf8f3; }
+    .guide[hidden] { display: none; }
+    .guide h3 { margin: 4px 0; color: #155c56; }
+    .guide p { margin: 5px 0; font-size: 12px; line-height: 1.5; }
+    .guide-controls { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 10px; }
+    .guided-target { outline: 3px solid #ca8b11; outline-offset: 3px; }
+    .guide-restart { margin-top: 12px; }
+    .phone-footer { display: flex; justify-content: center; padding: 12px; }
+    .phone-footer::after { content: ""; width: 82px; height: 4px; border-radius: 4px; background: #cad7d6; }
+    .screen { padding: 20px 18px; border: 0; border-radius: 0; box-shadow: none; }
     .screen[hidden] { display: none; }
     h2 { margin: 5px 0 0; font-size: 21px; letter-spacing: -.025em; }
     h3 { margin: 0 0 10px; font-size: 14px; }
-    .route-summary { display: grid; grid-template-columns: repeat(3, 1fr); gap: 9px; margin: 20px 0; }
+    .route-summary { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 9px; margin: 20px 0; }
     .summary-cell { padding: 11px; border: 1px solid #edf0f5; border-radius: 10px; background: #fbfcfe; }
     .summary-cell strong { display: block; margin-top: 5px; font-size: 13px; }
+    .context { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 0 0 20px; }
+    .context-card { padding: 12px 14px; border: 1px solid #dce8e7; border-radius: 12px; background: #ffffffc9; }
+    .context-card strong { display: block; margin-bottom: 4px; color: #155c56; font-size: 12px; }
+    .context-card p { margin: 0; color: #506a70; font-size: 11px; line-height: 1.5; }
+    .section-heading { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 8px; margin: 20px 0 10px; }
+    .section-heading h3 { margin: 0; }
+    .map-frame { overflow: hidden; border: 1px solid #d6e5df; border-radius: 12px; background: #f0f7f2; }
+    .route-map { display: block; width: 100%; height: auto; }
+    .map-caption { margin: 7px 0 13px; color: #596e70; font-size: 11px; line-height: 1.45; }
+    .map-line { fill: none; stroke: #087c71; stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 6 6; }
+    .map-pin { fill: #087c71; stroke: white; stroke-width: 3; }
+    .map-number { fill: white; font-size: 11px; font-weight: 800; text-anchor: middle; dominant-baseline: central; }
     .route-list { margin: 0; padding: 0; list-style: none; }
     .stop { display: grid; grid-template-columns: 27px 1fr auto; align-items: center; gap: 10px; min-height: 57px; border-top: 1px solid #edf0f5; }
     .stop-number { display: grid; place-items: center; width: 25px; height: 25px; border-radius: 50%; background: #f0f3f8; color: #52627b; font-size: 11px; font-weight: 750; }
@@ -75,19 +107,36 @@
     .actions { margin-top: 18px; }
     .button { min-height: 40px; padding: 9px 13px; font-size: 12px; }
     .primary { border-color: var(--blue); background: var(--blue); color: white; }
-    .primary:hover { background: #1257bd; }
+    .primary:hover { background: #05645b; }
     .subtle { font-size: 11px; }
-    .side { padding: 18px; }
+    .side { padding: 20px; }
     .side h2 { font-size: 16px; }
+    .side-intro { padding-bottom: 14px; border-bottom: 1px solid #e6eeee; }
+    .dispatcher { margin: 18px 0 0; padding: 15px; border: 1px solid #dce8e7; border-radius: 12px; background: #f7fbfa; }
+    .dispatcher-heading { display: flex; align-items: baseline; flex-wrap: wrap; gap: 8px; }
+    .dispatcher-heading h3 { margin: 0; }
+    .desktop-illustration { display: block; width: min(100%, 240px); height: auto; margin: 10px auto 0; }
+    .dispatcher p { margin: 8px 0 0; }
+    details.simulator { margin-top: 16px; }
+    details.simulator summary { cursor: pointer; color: #155c56; font-size: 13px; font-weight: 750; }
     .sim-controls { margin-top: 12px; }
+    .scenario-group { margin-top: 12px; padding: 12px; border: 1px solid #dce8e7; border-radius: 10px; }
+    .scenario-group summary { font-size: 12px !important; }
+    .scenario-group p { margin: 8px 0; }
+    .scenario-control { display: flex; align-items: flex-start; gap: 7px; margin-top: 10px; }
+    .scenario-control button { flex: 0 0 auto; }
+    .scenario-control span { color: #506a70; font-size: 11px; line-height: 1.4; }
+    .metric-box { padding: 12px; margin-top: 14px; border-radius: 10px; background: #eaf8f3; }
+    .metric-box p { margin: 5px 0; }
     .scenario-button { padding: 7px 9px; font-size: 10px; }
     .scenario-button:hover, .nav-button:hover { border-color: #9dbcf0; }
     .event-list { max-height: 200px; overflow: auto; margin: 10px 0 0; padding-left: 18px; color: #42526e; font-size: 10px; line-height: 1.6; }
     .disclaimer { margin: 15px auto 0; max-width: 850px; color: #626f84; font-size: 10px; line-height: 1.55; text-align: center; }
     @media (max-width: 760px) {
       .workspace { grid-template-columns: 1fr; }
+      .context { grid-template-columns: 1fr; gap: 7px; }
       .page { width: min(600px, calc(100% - 22px)); padding-top: 16px; }
-      .screen { padding: 17px; }
+      .screen { padding: 17px 14px; }
       .route-summary { gap: 6px; }
       .summary-cell { padding: 9px 7px; }
     }
@@ -97,13 +146,18 @@
 <body>
   <main class="page">
     <header class="topbar">
-      <div class="brand">RouteLogic <span style="font-weight:500;color:#70809a">Velocity</span></div>
+      <div class="brand"><span class="brand-icon" aria-hidden="true">↗</span><span>RouteLogic <span style="font-weight:500;color:#087c71">/ Velocity</span></span></div>
       <span class="badge">Fictional prototype · local simulation</span>
     </header>
     <section class="intro">
       <div class="eyebrow">Route-change experience · concept demo</div>
       <h1>Review the route that reached your device.</h1>
-      <p>One in-app alert appears only after a newer version is confirmed on-device. This demo uses fictional data and no live dispatch connection.</p>
+      <p>Follow a fictional driver as a route update arrives, is reviewed, and is acknowledged on the device. Nothing is sent to dispatch.</p>
+    </section>
+    <section class="context" aria-label="How this scenario works">
+      <div class="context-card"><strong>1 · Dispatcher · secondary persona</strong><p>Creates a route change from a conceptual computer. Delivery to the device happens outside this demo.</p></div>
+      <div class="context-card"><strong>2 · Driver · primary persona</strong><p>Uses the mobile app to review and acknowledge the exact received version.</p></div>
+      <div class="context-card"><strong>3 · You · simulator</strong><p>Try the driver flow, then use test scenarios to explore what can happen. You are testing, not another persona.</p></div>
     </section>
     <nav class="screen-nav" aria-label="Prototype screens">
       <button class="nav-button" type="button" data-screen="active" aria-current="step">1 · Active Route</button>
@@ -111,12 +165,24 @@
       <button class="nav-button" type="button" data-screen="ack">3 · Acknowledgement</button>
     </nav>
     <div class="workspace">
+      <div class="phone" role="region" aria-label="Interactive driver mobile app, generic phone illustration">
+        <div class="phone-inner">
+        <div class="phone-header"><strong>RouteLogic</strong><span>Driver app · simulation</span></div>
+        <section class="guide" id="guide" aria-labelledby="guide-title">
+          <div class="label" id="guide-progress">Guided walkthrough</div>
+          <h3 id="guide-title"></h3>
+          <p id="guide-copy" aria-live="polite"></p>
+          <div class="guide-controls">
+            <button class="button" type="button" id="guide-show">Show me where</button>
+            <button class="button" type="button" id="guide-dismiss">Close guide</button>
+          </div>
+        </section>
       <section class="panel screen" id="screen-active" aria-labelledby="active-title">
         <div class="label">Screen 1 · Driver view · fictional data</div>
         <h2 id="active-title">Today’s route</h2>
         <div class="route-summary">
           <div class="summary-cell"><span class="label">Route</span><strong>North loop</strong></div>
-          <div class="summary-cell"><span class="label">Stops left</span><strong id="stop-count">6 stops</strong></div>
+          <div class="summary-cell"><span class="label">Stops in route</span><strong id="stop-count">7 stops</strong></div>
           <div class="summary-cell"><span class="label">On device</span><strong id="device-version">v18</strong></div>
         </div>
         <div class="alert" id="update-alert" role="status" aria-live="polite">
@@ -127,12 +193,30 @@
         <div class="notice" id="active-notice" data-tone="warning" role="status" aria-live="polite" hidden>
           <strong id="active-status-title"></strong><p id="active-status-copy"></p>
         </div>
+        <div class="preserved">
+          <strong>Prototype test · route-dependent action</strong>
+          <p id="action-help">Simulates an action using the displayed route version; it does not complete a real stop. Compare it with the latest version confirmed on-device.</p>
+          <div class="actions"><button class="button" id="complete-stop" type="button" aria-describedby="action-help">Simulate next stop action</button></div>
+          <span class="subtle" id="action-result">No route action simulated yet.</span>
+        </div>
+        <div class="section-heading"><h3>Route overview</h3><span class="label" id="map-version">Illustration · v18 on device</span></div>
+        <div class="map-frame">
+          <svg class="route-map" id="route-map" viewBox="0 0 480 210" role="img" aria-labelledby="map-title map-description">
+            <title id="map-title">Illustrative route overview</title>
+            <desc id="map-description">Fictional stops in the route currently displayed on this device. The numbered list below gives their order.</desc>
+            <rect width="480" height="210" fill="#f1f7f1"/>
+            <path d="M-20 165 C75 150 85 55 180 75 S290 175 500 85 M-20 45 C120 95 185 0 280 30 S400 95 510 40 M65 -10 C90 55 80 140 140 220 M340 -10 C300 65 370 135 360 220" fill="none" stroke="#fff" stroke-width="15"/>
+            <path d="M0 190 C120 155 150 200 245 170 S380 170 480 195" fill="none" stroke="#cfe7eb" stroke-width="22"/>
+            <path id="map-route" class="map-line"></path>
+            <g id="map-pins"></g>
+          </svg>
+        </div>
+        <p class="map-caption" id="map-caption">Illustrative only, not a navigation map. Numbers match the stop order below; this is the route shown on the device, not a sync confirmation.</p>
+        <div class="section-heading"><h3>Stops on this route</h3><span class="label">Fictional · in order</span></div>
         <ol class="route-list" id="route-list" aria-label="Illustrative active route stops"></ol>
         <div class="preserved">
           <strong>Existing workflows unchanged in this concept</strong><br>
           Stop completion · Proof of delivery · Enterprise reporting
-          <div class="actions"><button class="button" id="complete-stop" type="button">Simulate next stop action</button></div>
-          <span class="subtle" id="action-result">No route action simulated yet.</span>
         </div>
       </section>
 
@@ -146,7 +230,7 @@
         <div class="version-row"><span>Version being reviewed</span><strong id="review-version">v19</strong></div>
         <div class="version-row"><span>Receipt status</span><strong id="receipt-status">Confirmed on this device</strong></div>
         <div class="changes" id="change-details">
-          <h3>Confirmed changes</h3>
+          <h3>Confirmed changes since the displayed route</h3>
           <div id="change-items"></div>
         </div>
         <p class="subtle" id="review-footnote">Acknowledgement records this exact version and local time. It does not confirm dispatch receipt or server sync.</p>
@@ -160,6 +244,9 @@
       <section class="panel screen" id="screen-ack" aria-labelledby="ack-title" hidden>
         <div class="label">Screen 3 · Acknowledgement confirmation</div>
         <h2 id="ack-title">Review recorded on this device</h2>
+        <div class="notice" id="ack-context" data-tone="warning" role="status" hidden>
+          <strong id="ack-context-title"></strong><p id="ack-context-copy"></p>
+        </div>
         <div class="notice" data-tone="success" role="status">
           <strong id="ack-confirmation">Acknowledged v19</strong>
           <p id="ack-time">Local acknowledgement time will appear here.</p>
@@ -169,26 +256,72 @@
         <p class="subtle">This is a local simulation, not a message to dispatch. The active route changes only after the reviewed version is acknowledged here.</p>
         <div class="actions"><button class="button primary" id="back-to-route" type="button">Back to Active Route</button></div>
       </section>
+        <div class="phone-footer" aria-hidden="true"></div>
+        </div>
+      </div>
 
       <aside class="panel side" aria-labelledby="sim-title">
-        <div class="label">Test controls</div>
-        <h2 id="sim-title">Simulate a scenario</h2>
-        <p class="subtle">Local fictional scenarios only. No real push notification, API, database or dispatch data.</p>
-        <div class="sim-controls" role="group" aria-label="Simulated update scenarios">
-          <button class="scenario-button" type="button" data-scenario="receive">Receive v19</button>
-          <button class="scenario-button" type="button" data-scenario="pending">Still pending</button>
-          <button class="scenario-button" type="button" data-scenario="offline">Go offline</button>
-          <button class="scenario-button" type="button" data-scenario="newer">Receive newer v20</button>
-          <button class="scenario-button" type="button" data-scenario="duplicate">Duplicate receipt</button>
-          <button class="scenario-button" type="button" data-scenario="missing">Missing change details</button>
-          <button class="scenario-button" type="button" data-scenario="missing-id">Receipt without version ID</button>
-          <button class="scenario-button" type="button" data-scenario="ack-fail">Fail next acknowledgement</button>
-          <button class="scenario-button" type="button" data-scenario="online">Reconnect</button>
-          <button class="scenario-button" type="button" data-scenario="reset">Reset demo</button>
+        <div class="side-intro">
+          <div class="label">How to use this prototype</div>
+          <h2 id="sim-title">You’re in the driver’s seat</h2>
+          <p class="subtle">Follow the optional guide in the phone to compare an action before and after the driver reviews and acknowledges an update. All events are simulated locally.</p>
+          <button class="button guide-restart" type="button" id="guide-restart" aria-describedby="restart-help">Restart guided example</button>
+          <p class="subtle" id="restart-help">Resets this local demo and its simulated events to the initial v18 / received v19 example.</p>
+        </div>
+        <section class="dispatcher" aria-labelledby="dispatcher-title">
+          <div class="dispatcher-heading"><h3 id="dispatcher-title">Dispatcher · computer</h3><span class="label">Concept only</span></div>
+          <svg class="desktop-illustration" viewBox="0 0 240 140" aria-hidden="true">
+            <rect x="14" y="6" width="212" height="112" rx="8" fill="#29464d"/>
+            <rect x="20" y="12" width="200" height="100" rx="3" fill="#edf6f3"/>
+            <rect x="20" y="12" width="200" height="16" rx="3" fill="#d9eae5"/>
+            <circle cx="30" cy="20" r="3" fill="#8bbcaf"/><circle cx="40" cy="20" r="3" fill="#8bbcaf"/>
+            <rect x="30" y="38" width="58" height="6" rx="3" fill="#accfc4"/>
+            <rect x="30" y="50" width="48" height="4" rx="2" fill="#cadeda"/>
+            <rect x="30" y="60" width="55" height="4" rx="2" fill="#cadeda"/>
+            <rect x="30" y="70" width="41" height="4" rx="2" fill="#cadeda"/>
+            <rect x="104" y="37" width="102" height="62" rx="5" fill="#dcebe1"/>
+            <path d="M114 85 L132 62 L153 73 L175 50 L196 66" fill="none" stroke="#61a99a" stroke-width="3" stroke-dasharray="4 4"/>
+            <circle cx="114" cy="85" r="3" fill="#087c71"/><circle cx="153" cy="73" r="3" fill="#087c71"/><circle cx="196" cy="66" r="3" fill="#087c71"/>
+            <path d="M108 118 h24 l4 12 h-32 z" fill="#29464d"/>
+            <rect x="94" y="130" width="52" height="5" rx="2" fill="#29464d"/>
+          </svg>
+          <p class="subtle">Illustrative, noninteractive screen. A dispatcher initiates route changes; this prototype does not simulate their dashboard, delivery to the phone, or receipt of an acknowledgement.</p>
+        </section>
+        <details class="simulator" id="simulator">
+        <summary>Test other scenarios</summary>
+        <p class="subtle">These tester controls simulate events outside the driver flow. Choosing a scenario pauses the guide. No real push, API, database or dispatch data.</p>
+        <details class="scenario-group">
+          <summary>Receipt &amp; connection</summary>
+          <p class="subtle">Pending means not received; offline means the latest status is unknown.</p>
+          <div class="scenario-control"><button class="scenario-button" type="button" data-scenario="receive" aria-describedby="help-receive">Receive v19</button><span id="help-receive">Confirm a simulated v19 receipt when it is newer.</span></div>
+          <div class="scenario-control"><button class="scenario-button" type="button" data-scenario="pending" aria-describedby="help-pending">Still pending</button><span id="help-pending">Show an update that has not been confirmed on-device.</span></div>
+          <div class="scenario-control"><button class="scenario-button" type="button" data-scenario="offline" aria-describedby="help-offline">Go offline</button><span id="help-offline">Show unknown update status and block acknowledgement.</span></div>
+          <div class="scenario-control"><button class="scenario-button" type="button" data-scenario="online" aria-describedby="help-online">Reconnect</button><span id="help-online">Restore the simulated connection without inventing a receipt.</span></div>
+        </details>
+        <details class="scenario-group">
+          <summary>Newer &amp; duplicate updates</summary>
+          <div class="scenario-control"><button class="scenario-button" type="button" data-scenario="newer" aria-describedby="help-newer">Receive newer v20</button><span id="help-newer">See how a newer version supersedes an open review.</span></div>
+          <div class="scenario-control"><button class="scenario-button" type="button" data-scenario="duplicate" aria-describedby="help-duplicate">Duplicate receipt</button><span id="help-duplicate">Redeliver the same version without creating another alert.</span></div>
+        </details>
+        <details class="scenario-group">
+          <summary>Missing data &amp; failure</summary>
+          <div class="scenario-control"><button class="scenario-button" type="button" data-scenario="missing" aria-describedby="help-missing">Missing change details</button><span id="help-missing">Receive v21 without confirmed details; acknowledgement is blocked.</span></div>
+          <div class="scenario-control"><button class="scenario-button" type="button" data-scenario="missing-id" aria-describedby="help-missing-id">Receipt without version ID</button><span id="help-missing-id">Show an unconfirmed update without an alert.</span></div>
+          <div class="scenario-control"><button class="scenario-button" type="button" data-scenario="ack-fail" aria-describedby="help-ack-fail">Fail next acknowledgement</button><span id="help-ack-fail">Simulate a failed save so the driver can retry.</span></div>
+        </details>
+        <div class="scenario-control"><button class="scenario-button" type="button" data-scenario="reset" aria-describedby="help-reset">Reset demo</button><span id="help-reset">Clear local events and restore the initial guided example.</span></div>
+        </details>
+        <details class="simulator" id="metrics">
+        <summary>Simulated events &amp; metric</summary>
+        <div class="metric-box">
+          <strong>Actions using the latest version available on-device</strong>
+          <p class="subtle" id="metric-result" aria-live="polite">No eligible simulated actions yet.</p>
+          <p class="subtle">Illustrative local events only, not product telemetry or a validated result. Actions with unconfirmed receipt status are excluded.</p>
         </div>
         <div class="label" style="margin-top:18px">Simulated metric events</div>
         <p class="subtle">Receipt, acknowledgement and route-dependent actions are logged separately with version IDs and local timestamps.</p>
         <ol class="event-list" id="event-list" aria-live="polite"></ol>
+        </details>
       </aside>
     </div>
     <p class="disclaimer">
@@ -205,8 +338,15 @@
         ["Westside Depot", "Service entrance · North loop"],
         ["Pine Street Goods", "Main entrance · North loop"],
         ["Market Square", "Loading area · North loop"],
-        ["Riverside Stores", "Rear access · North loop"]
+        ["Riverside Stores", "Rear access · North loop"],
+        ["Old Mill Supply", "Service yard · North loop"]
       ];
+      const mapLocations = {
+        "Harbor Supply": [58, 145], "Cedar Market": [120, 74],
+        "Westside Depot": [170, 144], "Pine Street Goods": [244, 60],
+        "Market Square": [300, 137], "Riverside Stores": [372, 71],
+        "Old Mill Supply": [416, 157], "Hilltop Hardware": [422, 36]
+      };
       const updates = {
         19: { changes: [
           { text: "Westside Depot moved ahead of Cedar Market", confirmed: true },
@@ -219,6 +359,56 @@
         21: { changes: null }
       };
       let model;
+      let guide = { visible: true, step: 0, paused: false };
+      const guideSteps = [
+        ["Try an action before reviewing", "v19 has arrived, but the driver is still using v18. Select “Simulate next stop action” to record an action on the older version. This is a test, not a real delivery.", "complete-stop"],
+        ["Review the received update", "Select “Review update v19” to see the confirmed changes. The idea is to make the newer instructions visible before the next action.", "review-from-alert"],
+        ["Acknowledge the exact version", "Select “Acknowledge v19” after reviewing. This records the version locally, not dispatch receipt or server sync.", "acknowledge"],
+        ["Return to the route", "Select “Back to Active Route” to see the locally acknowledged v19 route and its map.", "back-to-route"],
+        ["Try the action again", "Select “Simulate next stop action” again. This time the action uses v19, the latest version confirmed on-device in this example.", "complete-stop"],
+        ["See the simulated metric", "Open “Simulated events & metric” to compare the two recorded actions. The measure asks how many used the latest version available on-device.", "metrics"]
+      ];
+
+      function renderGuide() {
+        document.querySelectorAll(".guided-target").forEach((item) => item.classList.remove("guided-target"));
+        $("guide").hidden = !guide.visible;
+        if (!guide.visible) return;
+        if (guide.paused) {
+          $("guide-progress").textContent = "Guided walkthrough · paused";
+          $("guide-title").textContent = "The example changed";
+          $("guide-copy").textContent = "Explore freely, or use “Restart guided example” outside the phone to reset the demo and follow the original v18 / v19 example.";
+          $("guide-show").textContent = "Show restart control";
+          return;
+        }
+        if (guide.step >= guideSteps.length) {
+          $("guide-progress").textContent = "Guided walkthrough · complete";
+          $("guide-title").textContent = "Explore the scenarios";
+          $("guide-copy").textContent = "The metric and event list contain only actions you actually simulated. Close the guide or restart the example at any time.";
+          $("guide-show").textContent = "Show simulated metric";
+          return;
+        }
+        const [title, copy, target] = guideSteps[guide.step];
+        $("guide-progress").textContent = `Guided walkthrough · ${guide.step + 1} of ${guideSteps.length}`;
+        $("guide-title").textContent = title;
+        $("guide-copy").textContent = copy;
+        $("guide-show").textContent = "Show me where";
+        const element = $(target);
+        if (!element.hidden && element.getClientRects().length) element.classList.add("guided-target");
+      }
+      function advanceGuide(expected) {
+        if (guide.visible && !guide.paused && guide.step === expected) guide.step++;
+      }
+      function pauseGuide() {
+        if (guide.visible && guide.step < guideSteps.length) guide.paused = true;
+      }
+      function renderMetric() {
+        const eligible = model.actions.filter((action) => action.latest !== null);
+        const latest = eligible.filter((action) => action.version === action.latest).length;
+        const excluded = model.actions.length - eligible.length;
+        $("metric-result").textContent = eligible.length
+          ? `${latest} of ${eligible.length} eligible simulated actions used the latest confirmed version (${Math.round(latest / eligible.length * 100)}%).${excluded ? ` ${excluded} action(s) excluded: latest version unknown.` : ""}`
+          : `No eligible simulated actions yet.${excluded ? ` ${excluded} action(s) excluded: latest version unknown.` : ""}`;
+      }
 
       function now() { return new Date().toLocaleString(); }
       function log(type, version, detail) {
@@ -264,9 +454,28 @@
         const stops = model.deviceVersion >= 20
           ? [seedStops[0], seedStops[2], seedStops[1], seedStops[3], seedStops[5], seedStops[4], ["Hilltop Hardware", "New stop · North loop"]]
           : model.deviceVersion >= 19
-            ? [seedStops[0], seedStops[2], seedStops[1], seedStops[3], seedStops[4], ["Hilltop Hardware", "New stop · North loop"]]
+            ? [seedStops[0], seedStops[2], seedStops[1], seedStops[3], seedStops[4], seedStops[5], ["Hilltop Hardware", "New stop · North loop"]]
             : seedStops;
+        const svgNamespace = "http://www.w3.org/2000/svg";
+        const pins = $("map-pins");
+        pins.replaceChildren();
+        $("map-route").setAttribute("d", stops.map(([name], index) => {
+          const [x, y] = mapLocations[name];
+          return `${index ? "L" : "M"} ${x} ${y}`;
+        }).join(" "));
         stops.forEach(([name, detail], index) => {
+          const [x, y] = mapLocations[name];
+          const pin = document.createElementNS(svgNamespace, "circle");
+          pin.setAttribute("class", "map-pin");
+          pin.setAttribute("cx", x);
+          pin.setAttribute("cy", y);
+          pin.setAttribute("r", "13");
+          const numberLabel = document.createElementNS(svgNamespace, "text");
+          numberLabel.setAttribute("class", "map-number");
+          numberLabel.setAttribute("x", x);
+          numberLabel.setAttribute("y", y);
+          numberLabel.textContent = String(index + 1);
+          pins.append(pin, numberLabel);
           const item = document.createElement("li");
           item.className = "stop";
           const number = document.createElement("span");
@@ -288,10 +497,18 @@
         });
         $("stop-count").textContent = `${stops.length} stops`;
         $("device-version").textContent = `v${model.deviceVersion}`;
+        $("map-version").textContent = `Illustration · v${model.deviceVersion} on device`;
+        $("map-description").textContent = `Fictional v${model.deviceVersion} route displayed on this device. Stop order: ${stops.map(([name], index) => `${index + 1}, ${name}`).join("; ")}. This is not a navigation map or a synchronization confirmation.`;
       }
       function render() {
         const updateVersion = confirmedUpdate();
         const currentStatus = status();
+        document.querySelector('[data-screen="review"]').disabled = !model.online || !updateVersion;
+        document.querySelector('[data-screen="ack"]').disabled = !model.acknowledgedAt;
+        $("ack-context").hidden = !(!model.online || model.pending || model.unknownReceipt || updateVersion);
+        $("ack-context-title").textContent = currentStatus[0];
+        $("ack-context-copy").textContent = currentStatus[1];
+        $("ack-context").dataset.tone = currentStatus[2];
         $("update-alert").hidden = !updateVersion || !model.online;
         if (updateVersion && model.online) {
           $("alert-title").textContent = `New route update received · v${updateVersion}`;
@@ -330,7 +547,10 @@
         const changeItems = $("change-items");
         changeItems.replaceChildren();
         if (hasDetails) {
-          updates[reviewVersion].changes.filter((change) => change.confirmed).forEach((change) => {
+          const changes = reviewVersion === 20 && model.deviceVersion === 18
+            ? [...updates[19].changes, ...updates[20].changes]
+            : updates[reviewVersion].changes;
+          changes.filter((change) => change.confirmed).forEach((change) => {
             const item = document.createElement("div");
             item.className = `change${change.removed ? " removed" : ""}`;
             item.textContent = change.text;
@@ -342,15 +562,17 @@
         $("review-latest").hidden = !(isSuperseded && model.online && updates[model.latestVersion]?.changes);
         renderRoute();
         renderEvents();
+        renderMetric();
+        renderGuide();
       }
       function receive(version) {
-        model.online = true;
-        model.pending = false;
-        model.unknownReceipt = false;
         if (version <= model.latestVersion) {
           log("duplicate receipt ignored", version, "no second alert created");
           return;
         }
+        model.online = true;
+        model.pending = false;
+        model.unknownReceipt = false;
         model.latestVersion = version;
         log("device receipt confirmed", version, "simulated receipt event");
         if (model.screen === "review" && model.reviewedVersion && model.reviewedVersion < version) {
@@ -360,6 +582,9 @@
       function startReview() {
         const version = confirmedUpdate();
         if (!model.online || !version) return;
+        if (guide.visible && !guide.paused && guide.step !== 1) pauseGuide();
+        else if (version === 19 && model.deviceVersion === 18) advanceGuide(1);
+        else pauseGuide();
         model.reviewedVersion = version;
         model.ackError = false;
         log("review opened", version);
@@ -379,6 +604,8 @@
         model.ackError = false;
         model.deviceVersion = version;
         model.acknowledgedAt = now();
+        if (version === 19) advanceGuide(2);
+        else pauseGuide();
         log("driver acknowledgement recorded", version, model.acknowledgedAt);
         $("ack-confirmation").textContent = `Acknowledged v${version}`;
         $("ack-version").textContent = `v${version}`;
@@ -387,37 +614,69 @@
         render();
       }
       function reset() {
-        model = { screen: "active", online: true, pending: false, unknownReceipt: false, deviceVersion: 18, latestVersion: 19, reviewedVersion: null, acknowledgedAt: null, ackError: false, failNextAck: false, lastAction: "", events: [] };
+        guide = { visible: true, step: 0, paused: false };
+        model = { screen: "active", online: true, pending: false, unknownReceipt: false, deviceVersion: 18, latestVersion: 19, reviewedVersion: null, acknowledgedAt: null, ackError: false, failNextAck: false, lastAction: "", events: [], actions: [] };
         log("device receipt confirmed", 19, "initial fictional state");
-        render();
         showScreen("active");
+        render();
       }
 
       document.querySelectorAll("[data-screen]").forEach((button) => button.addEventListener("click", () => {
         const screen = button.dataset.screen;
         if (screen === "review") startReview();
-        else if (screen === "active") showScreen("active");
-        else if (screen === "ack" && model.acknowledgedAt) showScreen("ack");
+        else if (screen === "active") {
+          if (model.screen === "ack" && guide.step === 3) advanceGuide(3);
+          else if (model.screen !== "active") pauseGuide();
+          showScreen("active");
+        }
+        else if (screen === "ack" && model.acknowledgedAt) {
+          if (model.screen !== "ack") pauseGuide();
+          showScreen("ack");
+        }
         render();
       }));
       $("review-from-alert").addEventListener("click", startReview);
-      $("return-active").addEventListener("click", () => { showScreen("active"); render(); });
-      $("back-to-route").addEventListener("click", () => { showScreen("active"); render(); });
+      $("return-active").addEventListener("click", () => { pauseGuide(); showScreen("active"); render(); });
+      $("back-to-route").addEventListener("click", () => { advanceGuide(3); showScreen("active"); render(); });
       $("acknowledge").addEventListener("click", acknowledge);
       $("review-latest").addEventListener("click", startReview);
+      $("guide-dismiss").addEventListener("click", () => { guide.visible = false; renderGuide(); });
+      $("guide-restart").addEventListener("click", reset);
+      $("guide-show").addEventListener("click", () => {
+        const target = guide.paused ? $("guide-restart") : $(guide.step >= guideSteps.length ? "metrics" : guideSteps[guide.step][2]);
+        if (target.id === "metrics") {
+          target.open = true;
+          advanceGuide(5);
+          renderGuide();
+        }
+        target.scrollIntoView({ block: "center", behavior: "smooth" });
+        (target.tagName === "DETAILS" ? target.querySelector("summary") : target).focus({ preventScroll: true });
+      });
+      $("metrics").addEventListener("toggle", () => {
+        if ($("metrics").open) {
+          advanceGuide(5);
+          renderGuide();
+        }
+      });
       $("complete-stop").addEventListener("click", () => {
-        const latest = model.latestVersion;
-        const stale = model.deviceVersion < latest;
-        model.lastAction = `Simulated route-dependent action used v${model.deviceVersion}${stale ? ` while v${latest} was already confirmed on-device` : ""}.`;
-        log("route-dependent action", model.deviceVersion, stale ? `stale vs confirmed v${latest}` : "version in use");
+        const latest = model.pending || model.unknownReceipt ? null : model.latestVersion;
+        const stale = latest !== null && model.deviceVersion < latest;
+        model.actions.push({ version: model.deviceVersion, latest });
+        model.lastAction = `Simulated route-dependent action used v${model.deviceVersion}${stale ? ` while v${latest} was already confirmed on-device` : latest === null ? "; latest version is unknown, so this action is excluded from the metric" : "."}`;
+        log("route-dependent action", model.deviceVersion, stale ? `stale vs confirmed v${latest}` : latest === null ? "latest version unknown; excluded" : "latest confirmed version in use");
+        if (guide.step === 0 && model.deviceVersion === 18 && latest === 19) advanceGuide(0);
+        else if (guide.step === 4 && model.deviceVersion === 19 && latest === 19) advanceGuide(4);
+        else if (guide.visible && guide.step < guideSteps.length) pauseGuide();
         render();
       });
       document.querySelectorAll("[data-scenario]").forEach((button) => button.addEventListener("click", () => {
+        if (button.dataset.scenario !== "reset") pauseGuide();
         switch (button.dataset.scenario) {
           case "receive": receive(19); break;
           case "pending":
             model.pending = true; model.online = true; model.unknownReceipt = false;
             model.latestVersion = model.deviceVersion; model.reviewedVersion = null; model.ackError = false;
+            showScreen("active");
             log("update pending", null, "no device receipt; no alert shown");
             break;
           case "offline":
@@ -433,6 +692,7 @@
           case "missing-id":
             model.pending = false; model.latestVersion = model.deviceVersion; model.reviewedVersion = null; model.ackError = false;
             model.unknownReceipt = true;
+            showScreen("active");
             log("receipt unconfirmed", null, "version ID unavailable; no alert shown");
             break;
           case "ack-fail":
